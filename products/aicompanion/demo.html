@@ -3,1222 +3,184 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Companion demo, kokeile laitetta selaimessa.">
-  <title>AI Companion, Kokeile AI-kaveria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://aicompanion.orangecliff-3a4f1285.westeurope.azurecontainerapps.io" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title data-en="AI Companion – try the demo">AI Companion – kokeile demoa</title>
+  <meta name="description" content="Kokeile AI Companion -laitteen näkymiä selaimessa: koti, kalenteri, herätykset ja radio." data-en="Try the AI Companion device's views in your browser: home, calendar, alarms and radio.">
+  <link rel="canonical" href="https://punkq.com/products/aicompanion/demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="punkQ">
+  <meta property="og:title" content="AI Companion – kokeile demoa">
+  <meta property="og:description" content="Kokeile AI Companion -laitteen näkymiä selaimessa: koti, kalenteri, herätykset ja radio.">
+  <meta property="og:url" content="https://punkq.com/products/aicompanion/demo.html">
+  <meta name="theme-color" content="#6a3de8">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
-  <style>
-    .lang-switcher {
-      display: inline-flex; align-items: center;
-    }
-    .lang-select {
-      appearance: none; -webkit-appearance: none; -moz-appearance: none;
-      padding: 0.34rem 1.7rem 0.34rem 0.7rem; border-radius: 100px;
-      border: 1px solid var(--color-border);
-      background-color: var(--color-surface);
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-      background-repeat: no-repeat; background-position: right 0.6rem center; background-size: 0.7rem;
-      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700;
-      color: var(--color-text); cursor: pointer;
-      transition: border-color var(--transition), color var(--transition); letter-spacing: 0.03em;
-      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-    }
-    .lang-select:hover { border-color: var(--color-accent); }
-    .lang-select:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-
-    /* --- Device frame --- */
-    .device-wrapper {
-      display: flex; flex-direction: column; align-items: center;
-      padding: 2rem 1rem;
-    }
-    .device-frame {
-      background: #2A2A2A;
-      border-radius: 20px;
-      padding: 8px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
-    }
-    .device-screen {
-      width: 640px; height: 480px;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      background: #121212;
-    }
-    @media (max-width: 640px) {
-      .device-frame {
-        background: none; border-radius: 0; padding: 0;
-        box-shadow: none; width: 100%;
-      }
-      .device-screen {
-        width: 100%; height: auto;
-        aspect-ratio: 320 / 240;
-        border-radius: 0;
-      }
-    }
-
-    /* --- Tab slider --- */
-    .tab-slider {
-      display: flex;
-      width: 400%;
-      height: 100%;
-      transition: transform 0.3s ease;
-    }
-    .tab-screen {
-      width: 25%;
-      height: 100%;
-      flex-shrink: 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* --- Dot indicators --- */
-    .dot-nav {
-      display: flex; gap: 8px;
-      justify-content: center;
-      padding: 12px 0;
-    }
-    .dot-nav .dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: #666666;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .dot-nav .dot.active { background: #FFFFFF; }
-
-    /* ===== Device color palette ===== */
-    .sim-bg-idle      { background-color: #1B5E20; }
-    .sim-bg-listening { background-color: #F5F5F5; }
-    .sim-bg-thinking  { background-color: #FBC02D; }
-    .sim-bg-speaking  { background-color: #7B1FA2; }
-    .sim-bg-error     { background-color: #D32F2F; }
-    .sim-bg-dark      { background-color: #121212; }
-
-    /* ===== Tooltip for simulated data ===== */
-    [data-sim-tip] { cursor: help; }
-    .sim-tooltip {
-      position: fixed;
-      background: rgba(0,0,0,0.88);
-      color: #fff;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 4px;
-      white-space: nowrap;
-      pointer-events: none;
-      z-index: 10000;
-      transition: opacity 0.15s;
-    }
-
-    /* ===== Hint icons, bottom-left overlay ===== */
-    /* Matches physical device: hint_touch at x=8, mic_indicator at x=56 */
-    /* 2× scale: device pixels × 2 for 640×480 demo screen */
-    .hint-touch {
-      position: absolute; bottom: 28px; left: 16px;
-      width: 44px; height: 44px;
-      display: none; z-index: 20; pointer-events: none;
-    }
-    .hint-touch svg { width: 44px; height: 44px; }
-
-    /* Mic indicator, 2× scale: x=56 → 112px, bottom=14 → 28px */
-    .mic-indicator {
-      position: absolute; bottom: 28px; left: 112px;
-      width: 28px; height: 36px;
-      display: none; z-index: 20; pointer-events: none;
-    }
-    .mic-capsule {
-      width: 20px; height: 26px;
-      background: #E53935;
-      border-radius: 5px;
-      margin: 0 auto;
-      animation: mic-pulse 1.2s ease-in-out infinite;
-    }
-    .mic-post {
-      width: 4px; height: 6px;
-      background: #E53935;
-      margin: 0 auto;
-    }
-    .mic-base {
-      width: 20px; height: 4px;
-      background: #E53935;
-      border-radius: 2px;
-      margin: 0 auto;
-    }
-    @keyframes mic-pulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
-
-    /* ===== Interruption buttons ===== */
-    .interrupt-btns {
-      position: absolute; bottom: 60px; left: 50%;
-      transform: translateX(-50%);
-      display: none; gap: 10px; z-index: 30;
-    }
-    .interrupt-btns.show { display: flex; }
-    .int-btn {
-      padding: 6px 14px; border: none; border-radius: 20px;
-      font-size: 13px; font-weight: 600; cursor: pointer;
-      transition: transform 0.1s, opacity 0.1s;
-      white-space: nowrap;
-    }
-    .int-btn:active { transform: scale(0.95); }
-    .int-btn-touch {
-      background: rgba(255,255,255,0.92); color: #222;
-    }
-    .int-btn-voice {
-      background: rgba(229,57,53,0.9); color: #fff;
-    }
-
-    /* ===== Home screen ===== */
-    .widget-bar {
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 36px;
-      background: rgba(26,26,26,0.8);
-      display: flex; align-items: center;
-      justify-content: space-evenly;
-      padding: 0 15px;
-      z-index: 10;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px; color: #BDBDBD;
-    }
-
-    /* WiFi signal bars */
-    .wifi-icon {
-      display: flex; align-items: flex-end; gap: 2px; height: 22px;
-    }
-    .wifi-icon .bar {
-      width: 4px; border-radius: 1px;
-      background: #444;
-    }
-    .wifi-icon .bar.lit { background: #BDBDBD; }
-
-    /* Battery icon */
-    .batt-icon {
-      display: flex; align-items: center; gap: 0;
-    }
-    .batt-body {
-      width: 22px; height: 12px;
-      border: 1px solid #BDBDBD;
-      border-radius: 2px;
-      padding: 1px;
-      display: flex; gap: 2px;
-    }
-    .batt-seg {
-      width: 3px; height: 100%;
-      background: #333;
-      border-radius: 0;
-    }
-    .batt-seg.lit { background: #4CAF50; }
-    .batt-nub {
-      width: 2px; height: 6px;
-      background: #BDBDBD;
-      border-radius: 0 1px 1px 0;
-    }
-
-    /* Home center content */
-    .home-content {
-      position: absolute;
-      top: 36px; left: 0; right: 0; bottom: 0;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-    }
-    .ai-name {
-      font-size: 28px; font-weight: 700; color: #FFF;
-      margin-bottom: 16px;
-    }
-    .pulse-dot {
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: #FFF;
-      animation: breathe 3s ease-in-out infinite;
-    }
-    @keyframes breathe {
-      0%, 100% { opacity: 0.2; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1); }
-    }
-    .thinking-dots {
-      display: none;
-      gap: 14px;
-    }
-    .thinking-dots .tdot {
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      background: #000;
-      animation: bounce 1.4s ease-in-out infinite;
-    }
-    .thinking-dots .tdot:nth-child(2) { animation-delay: 0.2s; }
-    .thinking-dots .tdot:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes bounce {
-      0%, 80%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-12px); }
-    }
-    .state-label {
-      font-size: 28px; font-weight: 700; color: #FFF;
-      margin-top: 16px;
-    }
-
-    /* Volume slider (vertical, right side) */
-    .vol-group {
-      position: absolute; right: 18px;
-      top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column;
-      align-items: center; gap: 8px;
-      z-index: 10;
-    }
-    .vol-slider {
-      -webkit-appearance: none; appearance: none;
-      width: 130px; height: 16px;
-      background: #333; border-radius: 8px; outline: none;
-      transform: rotate(-90deg);
-      transform-origin: center center;
-      /* rotation is visual-only; reserve the vertical space the rotated
-         slider actually occupies so the speaker icon sits below it */
-      margin: 54px 0;
-    }
-    .vol-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 24px; height: 24px;
-      border-radius: 50%; background: #FFF;
-      cursor: pointer;
-    }
-    .vol-slider::-moz-range-thumb {
-      width: 24px; height: 24px;
-      border-radius: 50%; background: #FFF;
-      cursor: pointer; border: none;
-    }
-    .speaker-icon {
-      width: 28px; height: 28px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .speaker-icon svg { width: 28px; height: 28px; }
-    .speaker-icon .mute-slash { display: none; }
-    .speaker-icon.muted .mute-slash { display: block; }
-    .speaker-icon.muted .sound-waves { display: none; }
-
-    /* Mic button */
-    .mic-btn {
-      position: absolute; bottom: 20px; left: 50%;
-      transform: translateX(-50%);
-      width: 50px; height: 50px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #7c3aed, #0ea5e9);
-      border: none; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 16px rgba(124,58,237,0.35);
-      transition: transform 0.15s, box-shadow 0.15s;
-      z-index: 10;
-    }
-    .mic-btn:hover {
-      transform: translateX(-50%) scale(1.05);
-      box-shadow: 0 6px 24px rgba(124,58,237,0.5);
-    }
-    .mic-btn:active { transform: translateX(-50%) scale(0.95); }
-
-    /* ===== Settings / About / Radar shared ===== */
-    .screen-title {
-      font-size: 20px; font-weight: 700; color: #FFF;
-      padding: 12px 0 4px; text-align: center;
-    }
-    .settings-list {
-      display: flex; flex-direction: column;
-      width: 100%; overflow-y: auto;
-      max-height: calc(100% - 48px);
-    }
-    .setting-row {
-      display: flex; align-items: center;
-      justify-content: space-between;
-      padding: 6px 10px; cursor: pointer;
-    }
-    .setting-row label {
-      font-size: 14px; color: #FFF;
-      cursor: pointer; flex: 1;
-    }
-    .toggle {
-      position: relative; width: 44px; height: 24px;
-      background: #555; border-radius: 12px;
-      cursor: pointer; transition: background 0.2s;
-      flex-shrink: 0;
-    }
-    .toggle.on { background: #4CAF50; }
-    .toggle .knob {
-      position: absolute; top: 2px; left: 2px;
-      width: 20px; height: 20px;
-      background: #FFF; border-radius: 50%;
-      transition: left 0.2s;
-    }
-    .toggle.on .knob { left: 22px; }
-
-    .reset-btn {
-      width: 90%; margin: 0 auto;
-      padding: 10px; border: none; border-radius: 6px;
-      background: #DC2626; color: #FFF;
-      font-size: 14px; font-weight: 600;
-      cursor: pointer; text-align: center;
-      transition: background 0.2s;
-    }
-    .reset-btn.armed { background: #D97706; }
-
-    .slider-row {
-      display: flex; align-items: center;
-      justify-content: space-between;
-      padding: 6px 10px;
-    }
-    .slider-row label { font-size: 14px; color: #FFF; }
-    .brightness-slider {
-      -webkit-appearance: none; appearance: none;
-      width: 160px; height: 20px;
-      background: #333; border-radius: 10px; outline: none;
-    }
-    .brightness-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px;
-      border-radius: 50%; background: #FFF; cursor: pointer;
-    }
-    .brightness-slider::-moz-range-thumb {
-      width: 20px; height: 20px;
-      border-radius: 50%; background: #FFF;
-      cursor: pointer; border: none;
-    }
-
-    /* ===== About screen ===== */
-    .about-list {
-      display: flex; flex-direction: column;
-      width: 100%; padding: 0 12px;
-    }
-    .about-row {
-      display: flex; justify-content: space-between;
-      align-items: center;
-      padding: 3px 12px;
-    }
-    .about-key { font-size: 14px; color: #BDBDBD; }
-    .about-val { font-size: 14px; color: #FFF; }
-
-    /* ===== Radar screen ===== */
-    .radar-content {
-      display: flex; flex-direction: column;
-      padding: 0 12px; gap: 16px;
-    }
-    .presence-row {
-      display: flex; align-items: center;
-      padding: 6px 12px; gap: 10px;
-    }
-    .presence-key { font-size: 14px; color: #BDBDBD; }
-    .presence-val {
-      font-size: 20px; font-weight: 700;
-      transition: color 0.3s;
-    }
-    .presence-val.on { color: #4CAF50; }
-    .presence-val.off { color: #757575; }
-
-    .timeout-group {
-      display: flex; flex-direction: column;
-      padding: 0 10px; gap: 6px;
-    }
-    .timeout-group label { font-size: 14px; color: #FFF; }
-    .timeout-slider {
-      -webkit-appearance: none; appearance: none;
-      width: 90%; height: 20px;
-      background: #333; border-radius: 10px; outline: none;
-    }
-    .timeout-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 20px; height: 20px;
-      border-radius: 50%; background: #FFF; cursor: pointer;
-    }
-    .timeout-slider::-moz-range-thumb {
-      width: 20px; height: 20px;
-      border-radius: 50%; background: #FFF;
-      cursor: pointer; border: none;
-    }
-    .timeout-val { font-size: 14px; color: #BDBDBD; }
-
-    /* ===== Preview info cards ===== */
-    .preview-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-top: 3rem;
-    }
-    .preview-card {
-      padding: 1.5rem;
-      text-align: center;
-    }
-    .preview-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-    .preview-card h4 { font-size: 1rem; margin-bottom: 0.4rem; }
-    .preview-card p { font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.6; }
-
-    /* ===== Demo modal ===== */
-    .demo-modal { position: fixed; inset: 0; z-index: 9999; display: none; }
-    .demo-modal.show { display: block; }
-    .demo-modal-backdrop {
-      position: absolute; inset: 0;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-    }
-    .demo-modal-card {
-      position: absolute; top: 4%; left: 50%;
-      transform: translateX(-50%);
-      width: min(720px, 92vw);
-      height: 92vh; max-height: 92vh;
-      background: var(--color-bg, #fff);
-      border-radius: var(--radius-lg, 1rem);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      display: flex; flex-direction: column; overflow: hidden;
-    }
-    .demo-modal-header {
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--color-border, #e5e7eb);
-      display: flex; align-items: center;
-      justify-content: space-between;
-      background: var(--color-surface, transparent);
-    }
-    .demo-modal-header h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-    .demo-modal-close {
-      background: transparent; border: 0; cursor: pointer;
-      font-size: 1.5rem; line-height: 1;
-      color: var(--color-text-muted, #555);
-      padding: 0.25rem 0.5rem; border-radius: 0.5rem;
-    }
-    .demo-modal-close:hover {
-      background: color-mix(in srgb, var(--color-text, #000) 8%, transparent);
-    }
-    .demo-modal-frame {
-      flex: 1; width: 100%; border: 0; background: #f5f5f7;
-    }
-    @media (max-width: 640px) {
-      .demo-modal-card {
-        top: 0; transform: none; left: 0;
-        width: 100vw; height: 100vh; max-height: 100vh;
-        border-radius: 0;
-      }
-    }
-  </style>
+  <script>(function(){try{var t=localStorage.getItem('punkq-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-en="Skip to content">Siirry sisältöön</a>
 
-<a href="#main-content" class="skip-link"
-   data-fi="Siirry pääsisältöön" data-en="Skip to main content">Siirry pääsisältöön</a>
-
-<!-- ===== NAVIGATION ===== -->
-<nav class="nav" id="nav" role="navigation" aria-label="Päävalikko">
+<header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="AI Companion etusivu">
-      <div class="logo-mark" aria-hidden="true">AI</div>
-      <span>AI Companion</span>
+    <a class="brand" href="index.html" aria-label="AI Companion">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg></span>AI Companion
     </a>
-
-    <ul class="nav-links" role="list">
-      <li><a href="index.html" class="nav-link" data-page="home"
-             data-fi="Koti" data-en="Home">Koti</a></li>
-      <li><a href="demo.html" class="nav-link active" data-page="demo"
-             data-fi="Demo" data-en="Demo">Demo</a></li>
-      <li><a href="tech.html" class="nav-link" data-page="tech"
-             data-fi="Tekniikka" data-en="Tech">Tekniikka</a></li>
-    </ul>
-
-    <div class="nav-actions">
-      <div class="lang-switcher">
-        <select class="lang-select" aria-label="Kielivalinta / Language">
-          <option value="fi">🇫🇮 FI</option>
-          <option value="en">🇬🇧 EN</option>
-        </select>
-      </div>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Vaihda teema">
-        <span class="icon-sun" aria-hidden="true">&#9728;&#65039;</span>
-        <span class="icon-moon" aria-hidden="true">&#127769;</span>
+    <nav class="nav-links" id="nav-links" aria-label="Sivut">
+      <a class="nav-link" href="index.html" data-en="Home">Koti</a>
+      <a class="nav-link" href="demo.html" aria-current="page" data-en="Demo">Demo</a>
+      <a class="nav-link" href="tech.html" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-primary btn-sm nav-cta" href="mailto:support@punkq.com?subject=AI%20Companion%20%E2%80%93%20odotuslista" data-en="Join the waitlist">Odotuslistalle</a>
+      <select class="lang-select" aria-label="Kieli / Language">
+        <option value="fi">FI</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Vaihda teema / Toggle theme">
+        <span class="when-light"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg></span><span class="when-dark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sun"/></svg></span>
       </button>
+      <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Valikko / Menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#menu"/></svg></button>
     </div>
-
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav-mobile">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
   </div>
-</nav>
+</header>
 
-<!-- Mobile menu -->
-<div class="nav-mobile" id="nav-mobile" role="navigation" aria-label="Mobiilivalikko">
-  <a href="index.html" class="nav-link" data-page="home"
-     data-fi="Koti" data-en="Home">Koti</a>
-  <a href="demo.html" class="nav-link active" data-page="demo"
-     data-fi="Demo" data-en="Demo">Demo</a>
-  <a href="tech.html" class="nav-link" data-page="tech"
-     data-fi="Tekniikka" data-en="Tech">Tekniikka</a>
-  <div class="lang-switcher" style="margin-top:0.75rem;">
-    <select class="lang-select" aria-label="Kielivalinta / Language">
-      <option value="fi">🇫🇮 FI</option>
-      <option value="en">🇬🇧 EN</option>
-    </select>
-  </div>
-</div>
+<main id="main">
 
-<!-- ===== PAGE HEADER ===== -->
-<div class="page-header" id="main-content">
+<section class="page-head">
   <div class="container">
-    <div class="hero-badge" style="margin-bottom:1.5rem; justify-content:center;">
-      <div class="dot"></div>
-      <span data-fi="Demo saatavilla nyt" data-en="Demo available now">Demo saatavilla nyt</span>
-    </div>
-    <h1 data-fi="Kokeile AI-kaveria" data-en="Try the AI Companion">Kokeile AI-kaveria</h1>
-    <p data-fi="Tutustu laitteen käyttöliittymään selaimessa. Pyyhkäise sivusuunnassa ja paina mikrofonia aloittaaksesi keskustelun."
-       data-en="Explore the device interface in your browser. Swipe sideways and press the microphone to start a conversation.">
-      Tutustu laitteen käyttöliittymään selaimessa. Pyyhkäise sivusuunnassa ja paina mikrofonia aloittaaksesi keskustelun.
-    </p>
+    <span class="eyebrow" data-en="Demo">Demo</span>
+    <h1 data-en="Try the device in your browser">Kokeile laitetta selaimessa</h1>
+    <p data-en="Tap the microphone to see an example conversation, and browse the device's views with the arrows or by swiping.">Napauta mikrofonia nähdäksesi esimerkkikeskustelun, ja selaa laitteen näkymiä nuolilla tai pyyhkäisemällä.</p>
   </div>
-</div>
+</section>
 
-<!-- ===== DEVICE SIMULATOR ===== -->
-<section class="section" style="padding-top:0;">
+<section class="section" style="padding-top:1rem">
   <div class="container">
-    <div class="device-wrapper">
-      <div class="device-frame">
-        <div class="device-screen" id="device-screen">
-          <div class="tab-slider" id="tab-slider">
-            <!-- Tab 0: Home -->
-            <div class="tab-screen sim-bg-idle" id="screen-home">
-              <div class="widget-bar" id="widget-bar">
-                <span id="w-clock">--:--</span>
-                <span id="w-temp" data-sim-tip="Simulated data">22.5C</span>
-                <span id="w-humid" data-sim-tip="Simulated data">45%</span>
-                <div class="wifi-icon" id="w-wifi" data-sim-tip="Simulated data">
-                  <div class="bar lit" style="height:6px"></div>
-                  <div class="bar lit" style="height:11px"></div>
-                  <div class="bar lit" style="height:16px"></div>
-                  <div class="bar" style="height:22px"></div>
-                </div>
-                <div class="batt-icon" id="w-batt" data-sim-tip="Simulated data">
-                  <div class="batt-body">
-                    <div class="batt-seg lit"></div>
-                    <div class="batt-seg lit"></div>
-                    <div class="batt-seg lit"></div>
-                    <div class="batt-seg"></div>
-                  </div>
-                  <div class="batt-nub"></div>
-                </div>
-              </div>
-              <div class="home-content">
-                <div class="ai-name">AI Companion</div>
-                <div class="pulse-dot" id="pulse-dot"></div>
-                <div class="thinking-dots" id="thinking-dots">
-                  <div class="tdot"></div>
-                  <div class="tdot"></div>
-                  <div class="tdot"></div>
-                </div>
-                <div class="state-label" id="state-label">Idle</div>
-              </div>
-              <div class="vol-group">
-                <input type="range" class="vol-slider" id="vol-slider"
-                       min="0" max="100" value="90" orient="vertical">
-                <div class="speaker-icon" id="speaker-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FFF" stroke="none"/>
-                    <path class="sound-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                    <path class="sound-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-                    <line class="mute-slash" x1="1" y1="1" x2="23" y2="23" stroke="#F44336" stroke-width="3"/>
-                  </svg>
-                </div>
-              </div>
-              <button class="mic-btn" id="mic-btn"
-                      title="Aloita keskustelu / Start conversation"
-                      aria-label="Aloita keskustelu">&#127908;&#65039;</button>
-
-              <!-- hint_touch: hand silhouette (visible during THINKING + SPEAKING) -->
-              <div class="hint-touch" id="hint-touch" aria-hidden="true">
-                <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- thumb -->
-                  <rect x="0" y="9" width="3" height="9" rx="1.5" fill="white"/>
-                  <!-- index (tallest) -->
-                  <rect x="4" y="0" width="4" height="18" rx="2" fill="white"/>
-                  <!-- middle -->
-                  <rect x="9" y="5" width="3" height="13" rx="1.5" fill="white"/>
-                  <!-- ring -->
-                  <rect x="13" y="8" width="3" height="10" rx="1.5" fill="white"/>
-                  <!-- pinky -->
-                  <rect x="17" y="10" width="3" height="8" rx="1.5" fill="white"/>
-                  <!-- palm -->
-                  <rect x="0" y="18" width="21" height="4" rx="2" fill="white"/>
-                </svg>
-              </div>
-
-              <!-- mic_indicator: red pulsing mic (visible during SPEAKING) -->
-              <div class="mic-indicator" id="mic-indicator" aria-hidden="true">
-                <div class="mic-capsule"></div>
-                <div class="mic-post"></div>
-                <div class="mic-base"></div>
-              </div>
-
-              <!-- Interruption buttons: shown during THINKING/SPEAKING -->
-              <div class="interrupt-btns" id="interrupt-btns">
-                <button class="int-btn int-btn-touch" id="int-touch"
-                        title="Simulates tapping the screen to cancel"
-                        aria-label="Touch to cancel">&#128075; Touch cancel</button>
-                <button class="int-btn int-btn-voice" id="int-voice"
-                        title="Simulates speaking to interrupt playback"
-                        aria-label="Voice interrupt" style="display:none">&#127908; Voice interrupt</button>
-              </div>
-            </div>
-            <!-- Tab 1: Settings -->
-            <div class="tab-screen sim-bg-dark" id="screen-settings">
-              <div class="screen-title">Settings</div>
-              <div class="settings-list">
-                <button class="reset-btn" id="reset-wifi-btn"
-                        data-sim-tip="Simulated, real device erases WiFi config">Reset WiFi</button>
-                <div style="height:4px"></div>
-                <div class="slider-row" data-sim-tip="Simulated, real device controls backlight">
-                  <label>Brightness</label>
-                  <input type="range" class="brightness-slider" id="brightness-slider"
-                         min="5" max="100" value="60">
-                </div>
-                <div class="setting-row" data-toggle="sim.show_clock" data-target="w-clock">
-                  <label>Show Clock</label>
-                  <div class="toggle on"><div class="knob"></div></div>
-                </div>
-                <div class="setting-row" data-toggle="sim.show_temp" data-target="w-temp">
-                  <label>Show Temperature</label>
-                  <div class="toggle on"><div class="knob"></div></div>
-                </div>
-                <div class="setting-row" data-toggle="sim.show_humid" data-target="w-humid">
-                  <label>Show Humidity</label>
-                  <div class="toggle on"><div class="knob"></div></div>
-                </div>
-                <div class="setting-row" data-toggle="sim.show_wifi" data-target="w-wifi">
-                  <label>Show WiFi Signal</label>
-                  <div class="toggle on"><div class="knob"></div></div>
-                </div>
-                <div class="setting-row" data-toggle="sim.show_batt" data-target="w-batt">
-                  <label>Show Battery</label>
-                  <div class="toggle on"><div class="knob"></div></div>
-                </div>
-                <div class="setting-row" data-sim-tip="Simulated, real device mirrors touch axes">
-                  <label>Invert Touch</label>
-                  <div class="toggle" id="invert-touch-toggle"><div class="knob"></div></div>
-                </div>
-              </div>
-            </div>
-            <!-- Tab 2: About -->
-            <div class="tab-screen sim-bg-dark" id="screen-about">
-              <div class="screen-title">About</div>
-              <div class="about-list">
-                <div class="about-row">
-                  <span class="about-key">Firmware:</span>
-                  <span class="about-val">v0.5.5</span>
-                </div>
-                <div class="about-row" data-sim-tip="Simulated data">
-                  <span class="about-key">IP:</span>
-                  <span class="about-val">192.168.1.42</span>
-                </div>
-                <div class="about-row" data-sim-tip="Simulated data">
-                  <span class="about-key">MAC:</span>
-                  <span class="about-val">A0:B1:C2:D3:E4:F5</span>
-                </div>
-                <div class="about-row" data-sim-tip="Simulated data">
-                  <span class="about-key">Heap:</span>
-                  <span class="about-val">148 KB</span>
-                </div>
-                <div class="about-row" data-sim-tip="Simulated data">
-                  <span class="about-key">PSRAM:</span>
-                  <span class="about-val">8192 KB</span>
-                </div>
-                <div class="about-row">
-                  <span class="about-key">Uptime:</span>
-                  <span class="about-val" id="about-uptime">00:00:00</span>
-                </div>
-                <div class="about-row" data-sim-tip="Simulated data">
-                  <span class="about-key">Battery:</span>
-                  <span class="about-val">3.85 V  71%</span>
-                </div>
-              </div>
-            </div>
-            <!-- Tab 3: Radar -->
-            <div class="tab-screen sim-bg-dark" id="screen-radar">
-              <div class="screen-title">Radar Settings</div>
-              <div class="radar-content">
-                <div class="presence-row" data-sim-tip="Simulated data">
-                  <span class="presence-key">Presence:</span>
-                  <span class="presence-val off" id="radar-presence">CLEAR</span>
-                </div>
-                <div class="timeout-group">
-                  <label>Sleep timeout</label>
-                  <input type="range" class="timeout-slider" id="timeout-slider"
-                         min="30" max="600" value="60">
-                  <span class="timeout-val" id="timeout-val">60s</span>
-                </div>
-              </div>
-            </div>
+    <div class="demo-stage">
+      <button class="icon-btn demo-arrow" id="prev" type="button" aria-label="Edellinen näkymä / Previous view"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#left"/></svg></button>
+      <div class="tab5">
+        <div class="tab5-screen" id="screen"><div class="scr" id="scr">
+          <div class="scr-status">
+            <span class="grp"><span data-date></span></span>
+            <span class="grp"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#wifi"/></svg><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#battery"/></svg><span>82 %</span></span>
           </div>
-        </div>
+          <div class="scr-track" id="track">
+
+            <div class="scr-page" data-page="calendar">
+              <div class="cal">
+                <div>
+                  <div class="cal-head"><b data-en="Calendar">Kalenteri</b><span id="cal-month"></span></div>
+                  <div class="cal-grid" id="cal-grid"></div>
+                </div>
+                <div class="agenda"><h4 data-en="Coming up">Tulossa</h4><div id="agenda"></div></div>
+              </div>
+            </div>
+
+            <div class="scr-page" data-page="alarms">
+              <div class="scr-title" data-en="Alarms">Herätykset</div>
+              <div class="tiles" id="tiles"></div>
+            </div>
+
+            <div class="scr-page" data-page="home">
+              <div class="home">
+              <div class="home-clock" data-clock>12:00</div>
+              <div class="home-name" data-en="AI Companion">Tekoälykumppani</div>
+              <button class="home-mic" type="button" id="mic" aria-label="Aloita esimerkkikeskustelu / Start an example conversation"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button>
+              <div class="home-state" id="state">Napauta ja puhu</div>
+            </div>
+            <div class="home-vol"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#volume"/></svg><span class="vol-track"></span></div>
+            </div>
+
+            <div class="scr-page" data-page="radio">
+              <div class="scr-title">Radio</div>
+              <div class="radio-list" id="radio"></div>
+            </div>
+
+            <div class="scr-page" data-page="settings">
+              <div class="scr-title" data-en="Settings">Asetukset</div>
+              <div class="rows two-col">
+                <div class="row"><span data-en="Show Clock">Näytä kello</span><button class="sw on" type="button" data-toggle="clock" aria-label="Näytä kello"></button></div>
+                <div class="row"><span data-en="Show Date">Näytä päivämäärä</span><button class="sw on" type="button" data-toggle="date" aria-label="Näytä päivämäärä"></button></div>
+                <div class="row"><span data-en="Show WiFi Signal">Näytä WiFi-signaali</span><button class="sw on" type="button" data-toggle="wifi" aria-label="Näytä WiFi-signaali"></button></div>
+                <div class="row"><span data-en="Show Battery">Näytä akku</span><button class="sw on" type="button" data-toggle="batt" aria-label="Näytä akku"></button></div>
+                <div class="row"><span data-en="Brightness">Kirkkaus</span><span class="vol-track"></span></div>
+                <div class="row"><span data-en="Language">Kieli</span><span class="seg" id="dev-lang"><button type="button" data-lang="fi">Suomi</button><button type="button" data-lang="en">English</button></span></div>
+              </div>
+            </div>
+
+            <div class="scr-page" data-page="sleep">
+              <div class="scr-title" data-en="Sleep">Lepotila</div>
+              <div class="rows two-col">
+                <div class="row"><span data-en="Presence:">Läsnäolo:</span><span class="ok" data-en="DETECTED">HAVAITTU</span></div>
+                <div class="row"><span data-en="Presence sensing">Läsnäolon tunnistus</span><button class="sw on" type="button" aria-label="Läsnäolon tunnistus"></button></div>
+                <div class="row"><span data-en="Sleep delay">Lepotilan viive</span><span class="val">60 s</span></div>
+                <div class="row"><span data-en="Listen on arrival">Kuuntele saapuessa</span><span class="val">30 s</span></div>
+                <div class="row"><span data-en="Greet on Wake">Tervehdi herätessä</span><span class="seg" id="greet"><button type="button" data-en="Off">Ei</button><button type="button" class="on" data-en="Sometimes">Joskus</button><button type="button" data-en="Always">Aina</button></span></div>
+                <div class="row"><span data-en="WiFi off">WiFi sammuu</span><span class="val" data-en="Never">Ei koskaan</span></div>
+              </div>
+            </div>
+
+            <div class="scr-page" data-page="about">
+              <div class="scr-title" data-en="About">Tietoja</div>
+              <div class="rows two-col">
+                <div class="row"><span data-en="Network:">Verkko:</span><span class="val" data-en="Home WiFi">Kodin WiFi</span></div>
+                <div class="row"><span data-en="Signal:">Signaali:</span><span class="ok" data-en="Good">Hyvä</span></div>
+                <div class="row"><span>Internet:</span><span class="ok">OK</span></div>
+                <div class="row"><span data-en="Battery:">Akku:</span><span class="val">82 %</span></div>
+                <div class="row"><span data-en="Software:">Ohjelmisto:</span><span class="val" data-en="Up to date">Ajan tasalla</span></div>
+                <div class="row"><span data-en="Uptime:">Käynnissä:</span><span class="val" id="uptime">00:00:00</span></div>
+              </div>
+            </div>
+
+          </div>
+          <div class="scr-dots" id="dots"></div>
+        </div></div>
       </div>
-      <!-- Dot navigation -->
-      <div class="dot-nav" id="dot-nav">
-        <div class="dot active" data-tab="0"></div>
-        <div class="dot" data-tab="1"></div>
-        <div class="dot" data-tab="2"></div>
-        <div class="dot" data-tab="3"></div>
-      </div>
+      <button class="icon-btn demo-arrow" id="next" type="button" aria-label="Seuraava näkymä / Next view"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#right"/></svg></button>
     </div>
 
-    <!-- Preview cards: what happens when you press the mic -->
-    <div class="preview-cards">
-      <div class="glass preview-card reveal reveal-delay-1">
-        <div class="preview-card-icon">&#127908;&#65039;</div>
-        <h4 data-fi="Puheentunnistus" data-en="Speech recognition">Puheentunnistus</h4>
-        <p data-fi="Puhu suomea, AI-kaveri ymmärtää ja vastaa heti."
-           data-en="Speak Finnish, the AI Companion understands and replies instantly.">
-          Puhu suomea, AI-kaveri ymmärtää ja vastaa heti.
-        </p>
-      </div>
-      <div class="glass preview-card reveal reveal-delay-2">
-        <div class="preview-card-icon">&#128172;</div>
-        <h4 data-fi="Luonteva vastaus" data-en="Natural response">Luonteva vastaus</h4>
-        <p data-fi="Vastaukset ovat ystävällisiä, selkeitä ja suomenkielisiä."
-           data-en="Responses are friendly, clear, and in Finnish.">
-          Vastaukset ovat ystävällisiä, selkeitä ja suomenkielisiä.
-        </p>
-      </div>
-      <div class="glass preview-card reveal reveal-delay-3">
-        <div class="preview-card-icon">&#128266;</div>
-        <h4 data-fi="Puhuu takaisin" data-en="Speaks back">Puhuu takaisin</h4>
-        <p data-fi="AI-kaveri puhuu takaisin selkeällä suomella. Ei tekstiä, pelkkää puhetta."
-           data-en="The AI Companion speaks back in clear Finnish. No text, just voice.">
-          AI-kaveri puhuu takaisin selkeällä suomella. Ei tekstiä, pelkkää puhetta.
-        </p>
-      </div>
+    <div class="demo-tabs" id="tabs" role="tablist" aria-label="Näkymät / Views"></div>
+
+    <div class="talk">
+      <div class="talk-chips" id="chips"></div>
+      <div class="talk-log" id="log" aria-live="polite"></div>
     </div>
+
+    <p class="demo-note" data-en="This is an illustration in the browser. The real device speaks out loud and answers freely; these example conversations are scripted, and the real screens may differ in detail.">Tämä on selaimessa toimiva havainnollistus. Oikea laite puhuu ääneen ja vastaa vapaasti; nämä esimerkkikeskustelut ovat käsikirjoitettuja, ja oikeat näkymät voivat poiketa yksityiskohdissa.</p>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ===== CTA ===== -->
-<section class="section">
-  <div class="container" style="text-align:center;">
-    <div class="reveal">
-      <h2 data-fi="Haluatko tietää lisää teknisistä tiedoista?"
-          data-en="Want to know more about the technical details?">
-        Haluatko tietää lisää teknisistä tiedoista?
-      </h2>
-      <p class="text-muted" style="margin-top:1rem; margin-bottom:2.5rem; max-width:46ch; margin-inline:auto;"
-         data-fi="Lue tekniikkasivu, avoin ja rehellinen kuvaus siitä, miten laite toimii."
-         data-en="Read the tech page, an open and honest description of how the device works.">
-        Lue tekniikkasivu, avoin ja rehellinen kuvaus siitä, miten laite toimii.
-      </p>
-      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-        <a href="tech.html" class="btn btn-primary btn-lg"
-           data-fi="Tekniset tiedot" data-en="Technical info">Tekniset tiedot</a>
-        <a href="index.html" class="btn btn-outline btn-lg"
-           data-fi="Takaisin etusivulle" data-en="Back to home">Takaisin etusivulle</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer" role="contentinfo">
+<section class="section section-alt">
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="nav-logo" style="margin-bottom:0.75rem;" aria-hidden="true">
-          <div class="logo-mark">AI</div>
-          <span>AI Companion</span>
-        </div>
-        <p data-fi="AI-kaveri läheisellesi, turvallinen, suomenkielinen, aina kotona."
-           data-en="An AI Companion for your loved one, safe, Finnish-speaking, always at home.">
-          AI-kaveri läheisellesi, turvallinen, suomenkielinen, aina kotona.
-        </p>
-      </div>
-      <div class="footer-col">
-        <h4 data-fi="Sivut" data-en="Pages">Sivut</h4>
-        <a href="index.html" data-fi="Koti" data-en="Home">Koti</a>
-        <a href="demo.html" data-fi="Demo" data-en="Demo">Demo</a>
-        <a href="tech.html" data-fi="Tekniikka" data-en="Tech">Tekniikka</a>
-      </div>
-      <div class="footer-col">
-        <h4 data-fi="Yritys" data-en="Company">Yritys</h4>
-        <a href="https://punkq.com" data-fi="punkQ.com" data-en="punkQ.com">punkQ.com</a>
+    <div class="cta">
+      <h2 data-en="Like what you see?">Kiinnostuitko?</h2>
+      <p data-en="Join the waitlist and we will tell you when the device becomes available.">Ilmoittaudu odotuslistalle, niin kerromme, kun laite tulee saataville.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:support@punkq.com?subject=AI%20Companion%20%E2%80%93%20odotuslista"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span data-en="Join the waitlist">Ilmoittaudu odotuslistalle</span></a>
+        <a class="btn btn-ghost" href="tech.html"><span data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span data-fi="&copy; 2026 punkQ. Kaikki oikeudet pidätetään."
-            data-en="&copy; 2026 punkQ. All rights reserved.">&copy; 2026 punkQ. Kaikki oikeudet pidätetään.</span>
-      <span data-fi="Tehty rakkaudella perheiden puolesta"
-            data-en="Made with love for families">Tehty rakkaudella perheiden puolesta</span>
-      <span id="build-stamp" class="build-stamp"></span>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>AI Companion</strong> · <span data-en="Company and everyday help for the people you care about.">Juttuseuraa ja arjen apua läheisillesi.</span><br>
+      <span>© 2026 punkQ.</span> <span data-en="All rights reserved.">Kaikki oikeudet pidätetään.</span>
     </div>
+    <nav class="footer-links" aria-label="Alatunniste">
+      <a href="index.html" data-en="Home">Koti</a>
+      <a href="demo.html" data-en="Demo">Demo</a>
+      <a href="tech.html" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</a>
+      <a href="mailto:support@punkq.com" data-en="Contact">Ota yhteyttä</a>
+      <a href="https://punkq.com">punkQ.com</a>
+    </nav>
   </div>
 </footer>
 
-<!-- ===== DEMO MODAL (iframe wrapper for password-gated live demo) ===== -->
-<div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true"
-     aria-labelledby="demo-modal-title">
-  <div class="demo-modal-backdrop" onclick="closeDemoModal()" aria-hidden="true"></div>
-  <div class="demo-modal-card">
-    <div class="demo-modal-header">
-      <h3 id="demo-modal-title"
-          data-fi="Kokeile AI Companionia"
-          data-en="Try AI Companion">Kokeile AI Companionia</h3>
-      <button type="button" class="demo-modal-close"
-              onclick="closeDemoModal()"
-              aria-label="Sulje" title="Sulje">&times;</button>
-    </div>
-    <iframe class="demo-modal-frame" id="demo-iframe"
-            src="about:blank"
-            allow="microphone https://aicompanion.orangecliff-3a4f1285.westeurope.azurecontainerapps.io; autoplay https://aicompanion.orangecliff-3a4f1285.westeurope.azurecontainerapps.io"
-            referrerpolicy="no-referrer"
-            title="AI Companion demo"></iframe>
-  </div>
-</div>
-
-<script>
-'use strict';
-
-// ===== Azure prewarm =====
-const AICOMPANION_ORIGIN =
-  'https://aicompanion.orangecliff-3a4f1285.westeurope.azurecontainerapps.io';
-const AICOMPANION_DEMO_URL = AICOMPANION_ORIGIN + '/login';
-try {
-  fetch(AICOMPANION_ORIGIN + '/health',
-        {mode: 'no-cors', cache: 'no-store', credentials: 'omit'});
-} catch (_) { /* best-effort prewarm */ }
-
-// ===== Clock (live browser time) =====
-function updateClock() {
-  const el = document.getElementById('w-clock');
-  if (!el) return;
-  const now = new Date();
-  el.textContent = now.getHours().toString().padStart(2,'0') + ':' +
-                   now.getMinutes().toString().padStart(2,'0');
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-// ===== Preferences =====
-function loadPref(key, def) {
-  const v = localStorage.getItem(key);
-  return v !== null ? v : def;
-}
-function savePref(key, val) {
-  localStorage.setItem(key, val);
-}
-
-// ===== Volume =====
-const volSlider = document.getElementById('vol-slider');
-const speakerIcon = document.getElementById('speaker-icon');
-
-volSlider.value = loadPref('sim.volume', '90');
-updateMuteIcon();
-
-volSlider.addEventListener('input', () => {
-  savePref('sim.volume', volSlider.value);
-  updateMuteIcon();
-});
-
-function updateMuteIcon() {
-  if (parseInt(volSlider.value) === 0) {
-    speakerIcon.classList.add('muted');
-  } else {
-    speakerIcon.classList.remove('muted');
-  }
-}
-
-// ===== Settings: widget toggles =====
-document.querySelectorAll('.setting-row[data-toggle]').forEach(row => {
-  const key = row.dataset.toggle;
-  const targetId = row.dataset.target;
-  const toggle = row.querySelector('.toggle');
-  const saved = loadPref(key, 'true');
-  const isOn = saved === 'true';
-
-  if (!isOn) toggle.classList.remove('on');
-  if (targetId) {
-    const target = document.getElementById(targetId);
-    if (target) target.style.display = isOn ? '' : 'none';
-  }
-
-  function flip() {
-    const on = toggle.classList.toggle('on');
-    savePref(key, on ? 'true' : 'false');
-    if (targetId) {
-      const target = document.getElementById(targetId);
-      if (target) target.style.display = on ? '' : 'none';
-    }
-    updateWidgetBar();
-  }
-  row.addEventListener('click', (e) => {
-    if (e.target.closest('.toggle')) { flip(); return; }
-    flip();
-  });
-});
-
-function updateWidgetBar() {
-  const bar = document.getElementById('widget-bar');
-  if (!bar) return;
-  const ids = ['w-clock','w-temp','w-humid','w-wifi','w-batt'];
-  const anyVisible = ids.some(id => {
-    const el = document.getElementById(id);
-    return el && el.style.display !== 'none';
-  });
-  bar.style.display = anyVisible ? '' : 'none';
-}
-updateWidgetBar();
-
-// Invert Touch toggle (visual only)
-const invertToggle = document.getElementById('invert-touch-toggle');
-if (invertToggle) {
-  invertToggle.addEventListener('click', () => {
-    invertToggle.classList.toggle('on');
-  });
-}
-
-// ===== Settings: Reset WiFi button =====
-const resetBtn = document.getElementById('reset-wifi-btn');
-let resetArmed = false;
-let resetTimer = null;
-resetBtn.addEventListener('click', () => {
-  if (!resetArmed) {
-    resetArmed = true;
-    resetBtn.textContent = 'Tap again to confirm';
-    resetBtn.classList.add('armed');
-    resetTimer = setTimeout(() => {
-      resetArmed = false;
-      resetBtn.textContent = 'Reset WiFi';
-      resetBtn.classList.remove('armed');
-    }, 3000);
-  } else {
-    clearTimeout(resetTimer);
-    resetArmed = false;
-    resetBtn.textContent = 'Reset WiFi';
-    resetBtn.classList.remove('armed');
-  }
-});
-
-// ===== Settings: Brightness slider =====
-const brightSlider = document.getElementById('brightness-slider');
-brightSlider.value = loadPref('sim.brightness', '60');
-brightSlider.addEventListener('input', () => {
-  savePref('sim.brightness', brightSlider.value);
-});
-
-// ===== About: Uptime =====
-const uptimeStart = Date.now();
-function updateUptime() {
-  const el = document.getElementById('about-uptime');
-  if (!el) return;
-  const s = Math.floor((Date.now() - uptimeStart) / 1000);
-  const h = Math.floor(s / 3600).toString().padStart(2,'0');
-  const m = Math.floor((s % 3600) / 60).toString().padStart(2,'0');
-  const sec = (s % 60).toString().padStart(2,'0');
-  el.textContent = h + ':' + m + ':' + sec;
-}
-setInterval(updateUptime, 1000);
-
-// ===== Radar: presence simulation =====
-const presenceEl = document.getElementById('radar-presence');
-function randomPresence() {
-  const detected = Math.random() > 0.5;
-  presenceEl.textContent = detected ? 'DETECTED' : 'CLEAR';
-  presenceEl.className = 'presence-val ' + (detected ? 'on' : 'off');
-  const next = 15000 + Math.random() * 15000;
-  setTimeout(randomPresence, next);
-}
-setTimeout(randomPresence, 15000 + Math.random() * 15000);
-
-// ===== Radar: sleep timeout slider =====
-const timeoutSlider = document.getElementById('timeout-slider');
-const timeoutVal = document.getElementById('timeout-val');
-timeoutSlider.value = loadPref('sim.sleep_timeout', '60');
-timeoutVal.textContent = timeoutSlider.value + 's';
-
-timeoutSlider.addEventListener('input', () => {
-  timeoutVal.textContent = timeoutSlider.value + 's';
-  savePref('sim.sleep_timeout', timeoutSlider.value);
-});
-
-// ===== Tab navigation =====
-let currentTab = 0;
-const totalTabs = 4;
-const slider = document.getElementById('tab-slider');
-const dots = document.querySelectorAll('#dot-nav .dot');
-
-function goToTab(index) {
-  if (index < 0 || index >= totalTabs) return;
-  currentTab = index;
-  slider.style.transform = 'translateX(-' + (index * 25) + '%)';
-  dots.forEach((d, i) => d.classList.toggle('active', i === index));
-}
-
-dots.forEach(d => {
-  d.addEventListener('click', () => goToTab(parseInt(d.dataset.tab)));
-});
-
-// Swipe handling (touch + mouse)
-const screen = document.getElementById('device-screen');
-let startX = 0, startY = 0, dragging = false;
-
-function onStart(x, y) { startX = x; startY = y; dragging = true; }
-function onEnd(x) {
-  if (!dragging) return;
-  dragging = false;
-  const dx = x - startX;
-  if (Math.abs(dx) > 40) {
-    if (dx < 0) goToTab(currentTab + 1);
-    else goToTab(currentTab - 1);
-  }
-}
-
-screen.addEventListener('touchstart', e => {
-  const t = e.touches[0];
-  onStart(t.clientX, t.clientY);
-}, { passive: true });
-screen.addEventListener('touchend', e => {
-  onEnd(e.changedTouches[0].clientX);
-});
-screen.addEventListener('mousedown', e => {
-  if (e.target.closest('input, button, .toggle, .mic-btn')) return;
-  onStart(e.clientX, e.clientY);
-});
-screen.addEventListener('mouseup', e => onEnd(e.clientX));
-
-// ===== State management =====
-const homeScreen = document.getElementById('screen-home');
-const stateLabel = document.getElementById('state-label');
-const pulseDot = document.getElementById('pulse-dot');
-const thinkingDots = document.getElementById('thinking-dots');
-
-// Match physical device colour palette exactly
-const stateColors = {
-  idle: '#1B5E20', listening: '#F5F5F5',
-  thinking: '#FBC02D', speaking: '#7B1FA2',
-  error: '#D32F2F'
-};
-// Text is dark on LISTENING (near-white bg), light everywhere else
-const stateTextColors = {
-  listening: '#000000'
-};
-
-const hintTouch   = document.getElementById('hint-touch');
-const micIndicator = document.getElementById('mic-indicator');
-const interruptBtns = document.getElementById('interrupt-btns');
-const intTouchBtn = document.getElementById('int-touch');
-const intVoiceBtn = document.getElementById('int-voice');
-
-function setState(state) {
-  homeScreen.style.backgroundColor = stateColors[state] || stateColors.idle;
-  const textColor = stateTextColors[state] || '#FFFFFF';
-  stateLabel.style.color = textColor;
-  stateLabel.textContent = state.charAt(0).toUpperCase() + state.slice(1);
-  pulseDot.style.display = state === 'idle' ? '' : 'none';
-  thinkingDots.style.display = state === 'thinking' ? 'flex' : 'none';
-
-  // hint_touch: visible during THINKING and SPEAKING
-  const showHint = (state === 'thinking' || state === 'speaking');
-  hintTouch.style.display = showHint ? '' : 'none';
-
-  // mic_indicator: visible during SPEAKING only
-  micIndicator.style.display = (state === 'speaking') ? '' : 'none';
-
-  // Interruption buttons
-  const canInterrupt = (state === 'thinking' || state === 'speaking');
-  interruptBtns.classList.toggle('show', canInterrupt);
-  // Voice interrupt only available during SPEAKING
-  intVoiceBtn.style.display = (state === 'speaking') ? '' : 'none';
-}
-
-// ===== Interruption simulation =====
-// Touch cancel: THINKING or SPEAKING → IDLE
-intTouchBtn.addEventListener('click', () => {
-  setState('idle');
-});
-
-// Voice interrupt: SPEAKING → brief THINKING visual → LISTENING
-intVoiceBtn.addEventListener('click', () => {
-  setState('thinking');  // brief flash to show interruption registered
-  setTimeout(() => setState('listening'), 300);
-});
-
-// Demo modal open: animate through LISTENING → THINKING → SPEAKING
-function runDemoAnimation() {
-  setState('listening');
-  setTimeout(() => setState('thinking'), 1000);
-  setTimeout(() => setState('speaking'), 3000);
-}
-
-// ===== Demo modal =====
-function openDemoModal() {
-  const modal = document.getElementById('demo-modal');
-  const iframe = document.getElementById('demo-iframe');
-  iframe.src = AICOMPANION_DEMO_URL;
-  modal.classList.add('show');
-  document.body.style.overflow = 'hidden';
-  setState('listening');
-  document.addEventListener('keydown', demoModalEscHandler);
-}
-function closeDemoModal() {
-  const modal = document.getElementById('demo-modal');
-  const iframe = document.getElementById('demo-iframe');
-  modal.classList.remove('show');
-  iframe.src = 'about:blank';
-  document.body.style.overflow = '';
-  document.removeEventListener('keydown', demoModalEscHandler);
-  setState('speaking');
-  setTimeout(() => setState('idle'), 1500);
-}
-function demoModalEscHandler(e) {
-  if (e.key === 'Escape') closeDemoModal();
-}
-
-// Mic button opens modal
-document.getElementById('mic-btn').addEventListener('click', openDemoModal);
-
-// ===== JS tooltips (avoids overflow:hidden clipping) =====
-(function initSimTooltips() {
-  let tip = null;
-  document.addEventListener('pointerenter', e => {
-    const el = e.target.closest('[data-sim-tip]');
-    if (!el) return;
-    if (tip) tip.remove();
-    tip = document.createElement('div');
-    tip.className = 'sim-tooltip';
-    tip.textContent = el.getAttribute('data-sim-tip');
-    document.body.appendChild(tip);
-    const r = el.getBoundingClientRect();
-    const tw = tip.offsetWidth;
-    let left = r.left + r.width / 2 - tw / 2;
-    left = Math.max(4, Math.min(left, window.innerWidth - tw - 4));
-    tip.style.left = left + 'px';
-    tip.style.top = (r.top - tip.offsetHeight - 6) + 'px';
-  }, true);
-  document.addEventListener('pointerleave', e => {
-    if (e.target.closest('[data-sim-tip]') && tip) {
-      tip.remove();
-      tip = null;
-    }
-  }, true);
-})();
-
-// ===== Build stamp =====
-(function stampBuild() {
-  const el = document.getElementById('build-stamp');
-  if (!el) return;
-  const d = new Date(document.lastModified);
-  if (isNaN(d.getTime())) return;
-  const parts = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Helsinki',
-    year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit',
-    hour12: false
-  }).formatToParts(d);
-  const v = type => parts.find(p => p.type === type).value;
-  const dateTime = `${v('year')}-${v('month')}-${v('day')} ${v('hour')}:${v('minute')}`;
-  const offset = new Intl.DateTimeFormat('en', {
-    timeZone: 'Europe/Helsinki',
-    timeZoneName: 'longOffset'
-  }).formatToParts(d).find(p => p.type === 'timeZoneName').value;
-  const tz = offset === 'GMT+03:00' ? 'EEST' : 'EET';
-  el.textContent = `build ${dateTime} ${tz}`;
-})();
-</script>
-
 <script src="assets/js/main.js"></script>
+<script src="assets/js/demo.js"></script>
 </body>
 </html>

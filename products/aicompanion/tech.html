@@ -3,521 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Companion, tekniset tiedot. ESP32-S3-pohjainen laite, WiFi, pilvipohjainen suomenkielinen tekoäly.">
-  <title>AI Companion, Tekniset tiedot</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title data-en="AI Companion – tech and privacy">AI Companion – tekniikka ja yksityisyys</title>
+  <meta name="description" content="Avoin kuvaus AI Companion -laitteesta: laitteisto, ominaisuudet, yksityisyys ja päivitykset." data-en="An open description of the AI Companion device: hardware, features, privacy and updates.">
+  <link rel="canonical" href="https://punkq.com/products/aicompanion/tech.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="punkQ">
+  <meta property="og:title" content="AI Companion – tekniikka ja yksityisyys">
+  <meta property="og:description" content="Avoin kuvaus AI Companion -laitteesta: laitteisto, ominaisuudet, yksityisyys ja päivitykset.">
+  <meta property="og:url" content="https://punkq.com/products/aicompanion/tech.html">
+  <meta name="theme-color" content="#6a3de8">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
-  <style>
-    .lang-switcher {
-      display: inline-flex;
-      align-items: center;
-    }
-    .lang-select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding: 0.34rem 1.7rem 0.34rem 0.7rem;
-      border-radius: 100px;
-      border: 1px solid var(--color-border);
-      background-color: var(--color-surface);
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-      background-repeat: no-repeat;
-      background-position: right 0.6rem center;
-      background-size: 0.7rem;
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--color-text);
-      cursor: pointer;
-      transition: border-color var(--transition), color var(--transition);
-      letter-spacing: 0.03em;
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-    }
-    .lang-select:hover {
-      border-color: var(--color-accent);
-    }
-    .lang-select:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: 2px;
-    }
-
-    /* Tech spec blocks */
-    .spec-section {
-      margin-bottom: 4rem;
-    }
-    .spec-section:last-child { margin-bottom: 0; }
-
-    .spec-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .spec-header-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-      border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
-      flex-shrink: 0;
-    }
-    .spec-header-icon.blue {
-      background: color-mix(in srgb, var(--color-accent-2) 12%, transparent);
-      border-color: color-mix(in srgb, var(--color-accent-2) 20%, transparent);
-    }
-    .spec-header-icon.yellow {
-      background: color-mix(in srgb, var(--color-accent-3) 12%, transparent);
-      border-color: color-mix(in srgb, var(--color-accent-3) 20%, transparent);
-    }
-    .spec-header-icon.green {
-      background: color-mix(in srgb, #10b981 12%, transparent);
-      border-color: color-mix(in srgb, #10b981 20%, transparent);
-    }
-
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .spec-table tr {
-      border-bottom: 1px solid var(--color-border);
-    }
-    .spec-table tr:last-child { border-bottom: none; }
-    .spec-table td {
-      padding: 0.85rem 1rem;
-      font-size: 0.9rem;
-      vertical-align: top;
-    }
-    .spec-table td:first-child {
-      width: 38%;
-      color: var(--color-text-muted);
-      font-weight: 500;
-    }
-    .spec-table td:last-child {
-      color: var(--color-text);
-      font-weight: 400;
-    }
-
-    /* Privacy callout */
-    .privacy-callout {
-      border-left: 3px solid var(--color-accent);
-      padding: 1.25rem 1.5rem;
-      background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      margin: 2rem 0;
-    }
-    .privacy-callout h4 {
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-      color: var(--color-accent);
-    }
-    .privacy-callout p {
-      font-size: 0.88rem;
-      color: var(--color-text-muted);
-      line-height: 1.7;
-    }
-
-    /* Architecture diagram placeholder */
-    .arch-diagram {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr;
-      align-items: center;
-      gap: 1rem;
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-    }
-    .arch-node {
-      text-align: center;
-      padding: 1.25rem 1rem;
-      background: color-mix(in srgb, var(--color-bg) 60%, transparent);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-    }
-    .arch-node-icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
-    .arch-node-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--color-text-muted);
-    }
-    .arch-node-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-    .arch-arrow {
-      color: var(--color-text-muted);
-      font-size: 1.2rem;
-      text-align: center;
-    }
-
-    @media (max-width: 680px) {
-      .arch-diagram {
-        grid-template-columns: 1fr;
-      }
-      .arch-arrow { transform: rotate(90deg); }
-      .spec-table td:first-child { width: 45%; }
-    }
-  </style>
+  <script>(function(){try{var t=localStorage.getItem('punkq-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-en="Skip to content">Siirry sisältöön</a>
 
-<a href="#main-content" class="skip-link"
-   data-fi="Siirry pääsisältöön" data-en="Skip to main content">Siirry pääsisältöön</a>
-
-<!-- ===== NAVIGATION ===== -->
-<nav class="nav" id="nav" role="navigation" aria-label="Päävalikko">
+<header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="AI Companion etusivu">
-      <div class="logo-mark" aria-hidden="true">AI</div>
-      <span>AI Companion</span>
+    <a class="brand" href="index.html" aria-label="AI Companion">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg></span>AI Companion
     </a>
-
-    <ul class="nav-links" role="list">
-      <li><a href="index.html" class="nav-link" data-page="home"
-             data-fi="Koti" data-en="Home">Koti</a></li>
-      <li><a href="demo.html" class="nav-link" data-page="demo"
-             data-fi="Demo" data-en="Demo">Demo</a></li>
-      <li><a href="tech.html" class="nav-link active" data-page="tech"
-             data-fi="Tekniikka" data-en="Tech">Tekniikka</a></li>
-    </ul>
-
-    <div class="nav-actions">
-      <div class="lang-switcher">
-        <select class="lang-select" aria-label="Kielivalinta / Language">
-          <option value="fi">🇫🇮 FI</option>
-          <option value="en">🇬🇧 EN</option>
-        </select>
-      </div>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Vaihda teema">
-        <span class="icon-sun" aria-hidden="true">☀️</span>
-        <span class="icon-moon" aria-hidden="true">🌙</span>
+    <nav class="nav-links" id="nav-links" aria-label="Sivut">
+      <a class="nav-link" href="index.html" data-en="Home">Koti</a>
+      <a class="nav-link" href="demo.html" data-en="Demo">Demo</a>
+      <a class="nav-link" href="tech.html" aria-current="page" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-primary btn-sm nav-cta" href="mailto:support@punkq.com?subject=AI%20Companion%20%E2%80%93%20odotuslista" data-en="Join the waitlist">Odotuslistalle</a>
+      <select class="lang-select" aria-label="Kieli / Language">
+        <option value="fi">FI</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Vaihda teema / Toggle theme">
+        <span class="when-light"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg></span><span class="when-dark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sun"/></svg></span>
       </button>
+      <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Valikko / Menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#menu"/></svg></button>
     </div>
-
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav-mobile">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
   </div>
-</nav>
+</header>
 
-<!-- Mobile menu -->
-<div class="nav-mobile" id="nav-mobile" role="navigation" aria-label="Mobiilivalikko">
-  <a href="index.html" class="nav-link" data-page="home"
-     data-fi="Koti" data-en="Home">Koti</a>
-  <a href="demo.html" class="nav-link" data-page="demo"
-     data-fi="Demo" data-en="Demo">Demo</a>
-  <a href="tech.html" class="nav-link active" data-page="tech"
-     data-fi="Tekniikka" data-en="Tech">Tekniikka</a>
-  <div class="lang-switcher" style="margin-top:0.75rem;">
-    <select class="lang-select" aria-label="Kielivalinta / Language">
-      <option value="fi">🇫🇮 FI</option>
-      <option value="en">🇬🇧 EN</option>
-    </select>
-  </div>
-</div>
+<main id="main">
 
-<!-- ===== PAGE HEADER ===== -->
-<div class="page-header" id="main-content">
+<section class="page-head">
   <div class="container">
-    <div class="section-label"
-         data-fi="Tekniset tiedot" data-en="Technical details">Tekniset tiedot</div>
-    <h1 data-fi="Miten AI-kaveri toimii" data-en="How the AI Companion works">Miten AI-kaveri toimii</h1>
-    <p data-fi="Avoin kuvaus laitteen arkkitehtuurista, yksityisyydestä ja kielituesta."
-       data-en="An open description of the device architecture, privacy, and language support.">
-      Avoin kuvaus laitteen arkkitehtuurista, yksityisyydestä ja kielituesta.
-    </p>
+    <span class="eyebrow" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</span>
+    <h1 data-en="How AI Companion works">Miten AI Companion toimii</h1>
+    <p data-en="An open description of the device, what it needs and what happens to your data.">Avoin kuvaus laitteesta, siitä mitä se tarvitsee ja mitä tiedoillesi tapahtuu.</p>
   </div>
-</div>
+</section>
 
-<!-- ===== TECH CONTENT ===== -->
-<section class="section" style="padding-top:0;">
+<section class="section" style="padding-top:1rem">
   <div class="container">
+    <div class="flow reveal">
+      <div class="flow-node"><span class="card-icon warm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#user"/></svg></span><strong data-en="You speak">Sinä puhut</strong><span data-en="Just talk, no buttons">Puhu vain, ei nappeja</span></div>
+      <div class="flow-arrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></div>
+      <div class="flow-node"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#tablet"/></svg></span><strong data-en="The device">Laite</strong><span data-en="Hears you and plays the answer">Kuulee sinut ja toistaa vastauksen</span></div>
+      <div class="flow-arrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></div>
+      <div class="flow-node"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#cloud"/></svg></span><strong data-en="Cloud AI service">Tekoälypalvelu pilvessä</strong><span data-en="Understands speech and forms the reply">Ymmärtää puheen ja muodostaa vastauksen</span></div>
+    </div>
+    <p class="flow-note reveal" data-en="The reply comes back as speech in a second or two. The conversation does not pass through punkQ's servers and punkQ does not store it.">Vastaus tulee puheena takaisin sekunnissa tai parissa. Keskustelu ei kulje punkQ:n palvelinten kautta, eikä punkQ tallenna sitä.</p>
+  </div>
+</section>
 
-    <!-- Architecture overview -->
-    <div class="reveal" style="margin-bottom:3rem;">
-      <div class="arch-diagram">
-        <div class="arch-node">
-          <div class="arch-node-icon">🗣️</div>
-          <div class="arch-node-title" data-fi="Läheinen puhuu" data-en="Loved one speaks">Läheinen puhuu</div>
-          <div class="arch-node-label" data-fi="Mikrofoni" data-en="Microphone">Mikrofoni</div>
-        </div>
-        <div class="arch-arrow" aria-hidden="true">→</div>
-        <div class="arch-node">
-          <div class="arch-node-icon">📡</div>
-          <div class="arch-node-title" data-fi="Laite" data-en="Device">Laite</div>
-          <div class="arch-node-label" data-fi="ESP32-S3 + WiFi" data-en="ESP32-S3 + WiFi">ESP32-S3 + WiFi</div>
-        </div>
-        <div class="arch-arrow" aria-hidden="true">⇄</div>
-        <div class="arch-node">
-          <div class="arch-node-icon">☁️</div>
-          <div class="arch-node-title" data-fi="Pilvi-AI" data-en="Cloud AI">Pilvi-AI</div>
-          <div class="arch-node-label" data-fi="Puhe + kieli" data-en="Speech + language">Puhe + kieli</div>
-        </div>
-      </div>
-      <p class="text-muted" style="text-align:center; margin-top:1rem; font-size:0.85rem;"
-         data-fi="Laite kuuntelee, lähettää äänen pilvipalveluun käsiteltäväksi ja toistaa vastauksen ääneen. punkQ ei tallenna keskustelua."
-         data-en="The device listens, sends the audio to a cloud provider for processing, and plays back the answer aloud. punkQ stores nothing.">
-        Laite kuuntelee, lähettää äänen pilvipalveluun käsiteltäväksi ja toistaa vastauksen ääneen. punkQ ei tallenna keskustelua.
-      </p>
+<section class="section section-alt">
+  <div class="narrow stack">
+
+    <div class="spec reveal" id="laite">
+      <div class="spec-head"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#tablet"/></svg></span><div><h2 data-en="The device">Laite</h2><p data-en="A touchscreen device for the table">Pöydälle sopiva kosketusnäyttölaite</p></div></div>
+      <dl>
+        <div class="spec-row"><dt data-en="Screen">Näyttö</dt><dd data-en="5-inch touchscreen, 1280 × 720">5 tuuman kosketusnäyttö, 1280 × 720</dd></div>
+        <div class="spec-row"><dt data-en="Processor">Prosessori</dt><dd>ESP32-P4</dd></div>
+        <div class="spec-row"><dt data-en="Connection">Yhteys</dt><dd data-en="WiFi, 2.4 GHz">WiFi, 2,4 GHz</dd></div>
+        <div class="spec-row"><dt data-en="Sound">Ääni</dt><dd data-en="Built-in microphone and speaker">Sisäänrakennettu mikrofoni ja kaiutin</dd></div>
+        <div class="spec-row"><dt data-en="Presence sensing">Läsnäolon tunnistus</dt><dd data-en="Wakes the screen when someone arrives and rests when the room is empty. Can be switched off.">Herättää näytön, kun joku saapuu, ja lepää, kun huone on tyhjä. Voidaan kytkeä pois.</dd></div>
+        <div class="spec-row"><dt data-en="Power">Virta</dt><dd data-en="USB-C and a built-in rechargeable battery">USB-C ja sisäänrakennettu ladattava akku</dd></div>
+        <div class="spec-row"><dt data-en="Needs">Tarvitsee</dt><dd data-en="Home WiFi with an internet connection">Kodin WiFi-verkon ja internet-yhteyden</dd></div>
+      </dl>
+      <p class="spec-note" data-en="At demonstrations we also use a smaller demo unit (ESP32-S3-Box-3). The product itself is the device described here.">Esittelyissä käytämme myös pienempää demolaitetta (ESP32-S3-Box-3). Varsinainen tuote on tässä kuvattu laite.</p>
     </div>
 
-    <div class="grid-2" style="gap:3rem; align-items:start;">
-      <div>
-
-        <!-- Hardware -->
-        <div class="spec-section reveal">
-          <div class="spec-header">
-            <div class="spec-header-icon" aria-hidden="true">🔧</div>
-            <div>
-              <div class="section-label" style="margin-bottom:0.2rem;"
-                   data-fi="Laitteisto" data-en="Hardware">Laitteisto</div>
-              <h3 data-fi="Fyysinen laite" data-en="Physical device">Fyysinen laite</h3>
-            </div>
-          </div>
-          <div class="glass" style="overflow:hidden;">
-            <table class="spec-table">
-              <tbody>
-                <tr>
-                  <td data-fi="Prosessori" data-en="Processor">Prosessori</td>
-                  <td>ESP32-S3</td>
-                </tr>
-                <tr>
-                  <td data-fi="Yhteys" data-en="Connectivity">Yhteys</td>
-                  <td data-fi="WiFi (2.4 GHz)" data-en="WiFi (2.4 GHz)">WiFi (2.4 GHz)</td>
-                </tr>
-                <tr>
-                  <td data-fi="Ääni sisään" data-en="Audio in">Ääni sisään</td>
-                  <td data-fi="Sisäinen mikrofoni" data-en="Built-in microphone">Sisäinen mikrofoni</td>
-                </tr>
-                <tr>
-                  <td data-fi="Ääni ulos" data-en="Audio out">Ääni ulos</td>
-                  <td data-fi="Kaiutin" data-en="Speaker">Kaiutin</td>
-                </tr>
-                <tr>
-                  <td data-fi="Virta" data-en="Power">Virta</td>
-                  <td data-fi="USB-C-sovitin (sisältyy)" data-en="USB-C adapter (included)">USB-C-sovitin (sisältyy)</td>
-                </tr>
-                <tr>
-                  <td data-fi="Toiminta" data-en="Operation">Toiminta</td>
-                  <td data-fi="Toimii kotona itsekseen, tarvitsee internet-yhteyden" data-en="Works at home on its own, needs an internet connection">Toimii kotona itsekseen, tarvitsee internet-yhteyden</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Languages -->
-        <div class="spec-section reveal">
-          <div class="spec-header">
-            <div class="spec-header-icon blue" aria-hidden="true">🌐</div>
-            <div>
-              <div class="section-label" style="margin-bottom:0.2rem;"
-                   data-fi="Kielituki" data-en="Language support">Kielituki</div>
-              <h3 data-fi="Puhe ja ymmärrys" data-en="Speech and understanding">Puhe ja ymmärrys</h3>
-            </div>
-          </div>
-          <div class="glass" style="overflow:hidden;">
-            <table class="spec-table">
-              <tbody>
-                <tr>
-                  <td data-fi="Oletuskieli" data-en="Default language">Oletuskieli</td>
-                  <td data-fi="Suomi" data-en="Finnish">Suomi</td>
-                </tr>
-                <tr>
-                  <td data-fi="Toinen kieli" data-en="Second language">Toinen kieli</td>
-                  <td data-fi="Englanti" data-en="English">Englanti</td>
-                </tr>
-                <tr>
-                  <td data-fi="Lisää kieliä" data-en="More languages">Lisää kieliä</td>
-                  <td data-fi="Tulossa, laajennettavissa kielipaketeilla" data-en="On the way, extendable via language packs">Tulossa, laajennettavissa kielipaketeilla</td>
-                </tr>
-                <tr>
-                  <td data-fi="Puheentunnistus" data-en="Speech recognition">Puheentunnistus</td>
-                  <td data-fi="Pilvipohjainen, suomi ja englanti" data-en="Cloud-based, Finnish and English">Pilvipohjainen, suomi ja englanti</td>
-                </tr>
-                <tr>
-                  <td data-fi="Puhesynteesi" data-en="Speech synthesis">Puhesynteesi</td>
-                  <td data-fi="Pilvipohjainen, luonteva suomi ja englanti" data-en="Cloud-based, natural Finnish and English">Pilvipohjainen, luonteva suomi ja englanti</td>
-                </tr>
-                <tr>
-                  <td data-fi="Kielimalli" data-en="Language model">Kielimalli</td>
-                  <td data-fi="Pilvipohjainen tekoäly, laadukkaat länsimaiset palvelut" data-en="Cloud-based AI, reputable Western services">Pilvipohjainen tekoäly, laadukkaat länsimaiset palvelut</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-
-      <div>
-
-        <!-- Privacy -->
-        <div class="spec-section reveal">
-          <div class="spec-header">
-            <div class="spec-header-icon green" aria-hidden="true">🔒</div>
-            <div>
-              <div class="section-label" style="margin-bottom:0.2rem;"
-                   data-fi="Yksityisyys" data-en="Privacy">Yksityisyys</div>
-              <h3 data-fi="Ei tallennuksia, ei profilointia" data-en="No storage, no profiling">Ei tallennuksia, ei profilointia</h3>
-            </div>
-          </div>
-
-          <div class="privacy-callout">
-            <h4 data-fi="Tärkeintä sinulle" data-en="Most important to you">Tärkeintä sinulle</h4>
-            <p data-fi="punkQ ei nauhoita eikä tallenna läheisesi keskusteluja, ei luo profiilia eikä myy tietoja. Puheen ymmärtämiseen ääni käsitellään pilvipohjaisessa tekoälypalvelussa sen omien ehtojen mukaisesti, punkQ ei säilytä sitä. AI-kaveri muistaa keskustelun kulun pitääkseen jutun luontevana. Muistot pysyvät laitteessa, sinun hallinnassasi."
-               data-en="punkQ does not record or store your loved one's conversations, does not build a profile, and does not sell data. To understand speech, the audio is processed by a cloud AI provider under their own terms, punkQ does not keep it. The companion remembers the thread of the conversation to keep it natural. Those memories stay on the device, in your control.">
-              punkQ ei nauhoita eikä tallenna läheisesi keskusteluja, ei luo profiilia eikä myy tietoja. Puheen ymmärtämiseen ääni käsitellään pilvipohjaisessa tekoälypalvelussa sen omien ehtojen mukaisesti, punkQ ei säilytä sitä. AI-kaveri muistaa keskustelun kulun pitääkseen jutun luontevana. Muistot pysyvät laitteessa, sinun hallinnassasi.
-            </p>
-          </div>
-
-          <div class="glass" style="overflow:hidden;">
-            <table class="spec-table">
-              <tbody>
-                <tr>
-                  <td data-fi="Äänitallenteet" data-en="Voice recordings">Äänitallenteet</td>
-                  <td data-fi="punkQ ei säilytä, käsittely pilvipalvelussa" data-en="None kept by punkQ, processed by the cloud provider">punkQ ei säilytä, käsittely pilvipalvelussa</td>
-                </tr>
-                <tr>
-                  <td data-fi="Muistot" data-en="Memories">Muistot</td>
-                  <td data-fi="Laitteessa, ei pilvessä, pitävät keskustelun luontevana" data-en="On the device, not the cloud, to keep the conversation natural">Laitteessa, ei pilvessä, pitävät keskustelun luontevana</td>
-                </tr>
-                <tr>
-                  <td data-fi="Käyttäjäprofiili" data-en="User profile">Käyttäjäprofiili</td>
-                  <td data-fi="Ei luoda eikä tallenneta" data-en="Not created, not stored">Ei luoda eikä tallenneta</td>
-                </tr>
-                <tr>
-                  <td data-fi="Mainokset" data-en="Ads">Mainokset</td>
-                  <td data-fi="Ei koskaan" data-en="Never">Ei koskaan</td>
-                </tr>
-                <tr>
-                  <td data-fi="Kolmannet osapuolet" data-en="Third parties">Kolmannet osapuolet</td>
-                  <td data-fi="Tarvitsee pilvikäsittelyn, laadukkaat länsimaiset palvelut" data-en="Needs cloud processing, reputable Western services">Tarvitsee pilvikäsittelyn, laadukkaat länsimaiset palvelut</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Open design -->
-        <div class="spec-section reveal">
-          <div class="spec-header">
-            <div class="spec-header-icon yellow" aria-hidden="true">⚙️</div>
-            <div>
-              <div class="section-label" style="margin-bottom:0.2rem;"
-                   data-fi="Suunnittelu" data-en="Design">Suunnittelu</div>
-              <h3 data-fi="Avoin lähestymistapa" data-en="Open approach">Avoin lähestymistapa</h3>
-            </div>
-          </div>
-          <div class="glass" style="overflow:hidden;">
-            <table class="spec-table">
-              <tbody>
-                <tr>
-                  <td data-fi="Laiteohjelmisto" data-en="Firmware">Laiteohjelmisto</td>
-                  <td data-fi="C++, kevyt ja tehokas" data-en="C++, lightweight and efficient">C++, kevyt ja tehokas</td>
-                </tr>
-                <tr>
-                  <td data-fi="Päivitykset" data-en="Updates">Päivitykset</td>
-                  <td data-fi="Automaattisesti WiFin kautta, turvallisella palautuksella" data-en="Automatic over WiFi, with safe rollback">Automaattisesti WiFin kautta, turvallisella palautuksella</td>
-                </tr>
-                <tr>
-                  <td data-fi="Asetus" data-en="Setup">Asetus</td>
-                  <td data-fi="Helppo WiFi-asetus, tehdään kerran" data-en="Easy WiFi setup, done once">Helppo WiFi-asetus, tehdään kerran</td>
-                </tr>
-                <tr>
-                  <td data-fi="Käyttöjärjestelmä" data-en="OS">Käyttöjärjestelmä</td>
-                  <td data-fi="Ei tarvita, laite toimii itsekseen" data-en="Not needed, the device runs on its own">Ei tarvita, laite toimii itsekseen</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
+    <div class="spec reveal" id="ominaisuudet">
+      <div class="spec-head"><span class="card-icon warm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg></span><div><h2 data-en="Features">Ominaisuudet</h2><p data-en="Everything works by voice">Kaikki toimii puhumalla</p></div></div>
+      <dl>
+        <div class="spec-row"><dt data-en="Conversation">Keskustelu</dt><dd data-en="Natural speech in both directions, with its own name and character">Luonteva puhe molempiin suuntiin, oma nimi ja luonne</dd></div>
+        <div class="spec-row"><dt data-en="Languages">Kielet</dt><dd data-en="Finnish and English, on screen as well. More languages coming.">Suomi ja englanti, myös näytöllä. Lisää kieliä tulossa.</dd></div>
+        <div class="spec-row"><dt data-en="Memory">Muisti</dt><dd data-en="Remembers earlier conversations and important things">Muistaa aiemmat keskustelut ja tärkeät asiat</dd></div>
+        <div class="spec-row"><dt data-en="Alarms and reminders">Herätykset ja muistutukset</dt><dd data-en="Set by voice or on the screen, one-off or repeating">Asetetaan puhumalla tai näytöltä, kerran tai toistuvasti</dd></div>
+        <div class="spec-row"><dt data-en="Calendar">Kalenteri</dt><dd data-en="Appointments by voice, month view on the screen">Tapaamiset puhumalla, kuukausinäkymä näytöllä</dd></div>
+        <div class="spec-row"><dt data-en="Internet radio">Nettiradio</dt><dd data-en="Stations by voice or from a list, with favourites">Kanavat puhumalla tai listasta, omat suosikit</dd></div>
+      </dl>
     </div>
 
-    <!-- FAQ-style note -->
-    <div class="reveal" style="margin-top:3rem;">
-      <div class="glass card" style="max-width:680px; margin:0 auto; text-align:center;">
-        <div style="font-size:2rem; margin-bottom:1rem;" aria-hidden="true">❓</div>
-        <h3 data-fi="Lisää kysymyksiä?" data-en="More questions?">Lisää kysymyksiä?</h3>
-        <p class="text-muted" style="margin-top:0.5rem; margin-bottom:1.5rem;"
-           data-fi="AI Companion on vielä kehitteillä. Jos sinulla on teknisiä kysymyksiä tai haluat tietää lisää, ota yhteyttä."
-           data-en="AI Companion is still in development. If you have technical questions or want to know more, get in touch.">
-          AI Companion on vielä kehitteillä. Jos sinulla on teknisiä kysymyksiä tai haluat tietää lisää, ota yhteyttä.
-        </p>
-        <a href="https://punkq.com" class="btn btn-primary"
-           data-fi="punkQ.com" data-en="punkQ.com">punkQ.com</a>
-      </div>
+    <div class="spec reveal" id="yksityisyys">
+      <div class="spec-head"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#lock"/></svg></span><div><h2 data-en="Privacy">Yksityisyys</h2><p data-en="What goes where">Mikä menee minne</p></div></div>
+      <dl>
+        <div class="spec-row"><dt data-en="Conversations">Keskustelut</dt><dd data-en="punkQ does not record or store them. The audio is processed in real time by a cloud AI service, under that provider's terms.">punkQ ei nauhoita eikä tallenna niitä. Ääni käsitellään reaaliajassa pilvipohjaisessa tekoälypalvelussa palveluntarjoajan ehtojen mukaisesti.</dd></div>
+        <div class="spec-row"><dt data-en="Memories">Muistot</dt><dd data-en="Stored on the device, not on punkQ's servers. The AI service uses them during a conversation. They can be viewed, deleted or switched off entirely.">Tallentuvat laitteeseen, eivät punkQ:n palvelimille. Tekoälypalvelu käyttää niitä keskustelun aikana. Niitä voi katsoa ja poistaa, ja muistin voi kytkeä kokonaan pois.</dd></div>
+        <div class="spec-row"><dt data-en="Presence sensing">Läsnäolon tunnistus</dt><dd data-en="Worked out inside the device. No picture or sensor data is saved or sent anywhere.">Päätellään laitteessa itsessään. Kuvaa tai anturitietoa ei tallenneta eikä lähetetä minnekään.</dd></div>
+        <div class="spec-row"><dt data-en="Updates">Päivitykset</dt><dd data-en="The device reports technical information to our update service: software version and device health. Never the content of conversations.">Laite kertoo päivityspalvelullemme teknisiä tietoja: ohjelmistoversion ja laitteen kunnon. Ei koskaan keskustelujen sisältöä.</dd></div>
+        <div class="spec-row"><dt data-en="Ads and profiling">Mainokset ja profilointi</dt><dd data-en="None. We do not sell data.">Ei ole. Emme myy tietoja.</dd></div>
+        <div class="spec-row"><dt data-en="This website">Tämä sivusto</dt><dd data-en="No tracking and no third-party fonts or scripts. Your language and theme choices are saved only in your own browser.">Ei seurantaa eikä kolmansien osapuolten fontteja tai skriptejä. Kieli- ja teemavalintasi tallentuvat vain omaan selaimeesi.</dd></div>
+      </dl>
+    </div>
+
+    <div class="spec reveal" id="paivitykset">
+      <div class="spec-head"><span class="card-icon warm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#refresh"/></svg></span><div><h2 data-en="Updates and upkeep">Päivitykset ja ylläpito</h2><p data-en="The device looks after itself">Laite huolehtii itsestään</p></div></div>
+      <dl>
+        <div class="spec-row"><dt data-en="Updates">Päivitykset</dt><dd data-en="Automatic, over WiFi, in the background">Automaattisesti WiFin kautta, taustalla</dd></div>
+        <div class="spec-row"><dt data-en="If an update fails">Jos päivitys epäonnistuu</dt><dd data-en="The device returns to the previous working version by itself">Laite palaa itse edelliseen toimivaan versioon</dd></div>
+        <div class="spec-row"><dt data-en="Setup">Käyttöönotto</dt><dd data-en="Connected to WiFi once with a phone or a computer. After that, no other devices are needed.">Liitetään WiFiin kerran puhelimella tai tietokoneella. Sen jälkeen muita laitteita ei tarvita.</dd></div>
+      </dl>
     </div>
 
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ===== CTA ===== -->
 <section class="section">
-  <div class="container" style="text-align:center;">
-    <div class="reveal">
-      <h2 data-fi="Haluatko nähdä sen toiminnassa?"
-          data-en="Want to see it in action?">Haluatko nähdä sen toiminnassa?</h2>
-      <p class="text-muted" style="margin-top:1rem; margin-bottom:2.5rem; max-width:46ch; margin-inline:auto;"
-         data-fi="Demo-sivulla näet, miten laite toimii, kokeile suoraan selaimessa."
-         data-en="The demo page lets you explore the device, try it right in your browser.">
-        Demo-sivulla näet, miten laite toimii, kokeile suoraan selaimessa.
-      </p>
-      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-        <a href="demo.html" class="btn btn-primary btn-lg"
-           data-fi="Katso demo" data-en="See demo">Katso demo</a>
-        <a href="index.html" class="btn btn-outline btn-lg"
-           data-fi="Takaisin etusivulle" data-en="Back to home">Takaisin etusivulle</a>
+  <div class="container">
+    <div class="cta reveal">
+      <h2 data-en="More questions?">Lisää kysymyksiä?</h2>
+      <p data-en="AI Companion is still in development. Write to us and we will be happy to tell you more.">AI Companion on vielä kehitteillä. Kirjoita meille, niin kerromme mielellämme lisää.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:support@punkq.com"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span data-en="Contact us">Ota yhteyttä</span></a>
+        <a class="btn btn-ghost" href="demo.html"><span data-en="Try the demo">Kokeile demoa</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- ===== FOOTER ===== -->
-<footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="nav-logo" style="margin-bottom:0.75rem;" aria-hidden="true">
-          <div class="logo-mark">AI</div>
-          <span>AI Companion</span>
-        </div>
-        <p data-fi="AI-kaveri läheisellesi, turvallinen, suomenkielinen, aina kotona."
-           data-en="An AI Companion for your loved one, safe, Finnish-speaking, always at home.">
-          AI-kaveri läheisellesi, turvallinen, suomenkielinen, aina kotona.
-        </p>
-      </div>
-      <div class="footer-col">
-        <h4 data-fi="Sivut" data-en="Pages">Sivut</h4>
-        <a href="index.html" data-fi="Koti" data-en="Home">Koti</a>
-        <a href="demo.html" data-fi="Demo" data-en="Demo">Demo</a>
-        <a href="tech.html" data-fi="Tekniikka" data-en="Tech">Tekniikka</a>
-      </div>
-      <div class="footer-col">
-        <h4 data-fi="Yritys" data-en="Company">Yritys</h4>
-        <a href="https://punkq.com" data-fi="punkQ.com" data-en="punkQ.com">punkQ.com</a>
-      </div>
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>AI Companion</strong> · <span data-en="Company and everyday help for the people you care about.">Juttuseuraa ja arjen apua läheisillesi.</span><br>
+      <span>© 2026 punkQ.</span> <span data-en="All rights reserved.">Kaikki oikeudet pidätetään.</span>
     </div>
-    <div class="footer-bottom">
-      <span data-fi="© 2026 punkQ. Kaikki oikeudet pidätetään."
-            data-en="© 2026 punkQ. All rights reserved.">© 2026 punkQ. Kaikki oikeudet pidätetään.</span>
-      <span data-fi="Tehty rakkaudella perheiden puolesta"
-            data-en="Made with love for families">Tehty rakkaudella perheiden puolesta</span>
-    </div>
+    <nav class="footer-links" aria-label="Alatunniste">
+      <a href="index.html" data-en="Home">Koti</a>
+      <a href="demo.html" data-en="Demo">Demo</a>
+      <a href="tech.html" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</a>
+      <a href="mailto:support@punkq.com" data-en="Contact">Ota yhteyttä</a>
+      <a href="https://punkq.com">punkQ.com</a>
+    </nav>
   </div>
 </footer>
 

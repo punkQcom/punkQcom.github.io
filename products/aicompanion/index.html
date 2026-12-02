@@ -3,459 +3,272 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI-kaveri läheisellesi, puhuu suomea luontevasti, turvallinen ja yksityinen.">
-  <title>AI Companion, AI-kaveri läheisellesi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title data-en="AI Companion – company and everyday help for someone you love">AI Companion – juttuseuraa ja arjen apua läheisellesi</title>
+  <meta name="description" content="AI Companion on puhuva kosketusnäyttölaite kotiin: juttuseuraa, muistutukset, kalenteri ja nettiradio. Ei sovelluksia, pelkkää puhetta." data-en="AI Companion is a talking touchscreen device for the home: company, reminders, calendar and internet radio. No apps, just speech.">
+  <link rel="canonical" href="https://punkq.com/products/aicompanion/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="punkQ">
+  <meta property="og:title" content="AI Companion – juttuseuraa ja arjen apua läheisellesi">
+  <meta property="og:description" content="AI Companion on puhuva kosketusnäyttölaite kotiin: juttuseuraa, muistutukset, kalenteri ja nettiradio. Ei sovelluksia, pelkkää puhetta.">
+  <meta property="og:url" content="https://punkq.com/products/aicompanion/">
+  <meta name="theme-color" content="#6a3de8">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/main.css">
-  <style>
-    /* Language toggle in nav */
-    .lang-switcher {
-      display: inline-flex;
-      align-items: center;
-    }
-    .lang-select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding: 0.34rem 1.7rem 0.34rem 0.7rem;
-      border-radius: 100px;
-      border: 1px solid var(--color-border);
-      background-color: var(--color-surface);
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-      background-repeat: no-repeat;
-      background-position: right 0.6rem center;
-      background-size: 0.7rem;
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--color-text);
-      cursor: pointer;
-      transition: border-color var(--transition), color var(--transition);
-      letter-spacing: 0.03em;
-      backdrop-filter: var(--blur);
-      -webkit-backdrop-filter: var(--blur);
-    }
-    .lang-select:hover {
-      border-color: var(--color-accent);
-    }
-    .lang-select:focus-visible {
-      outline: 2px solid var(--color-accent);
-      outline-offset: 2px;
-    }
-
-    /* Supported-languages flag row (language feature card) */
-    .lang-flags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.9rem;
-    }
-    .lang-flag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.2rem 0.65rem;
-      border-radius: 100px;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-text);
-    }
-    .lang-flag-more {
-      color: var(--color-text-muted);
-      font-weight: 500;
-      border-style: dashed;
-    }
-
-    /* Companion visual */
-    .companion-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .companion-orb {
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: linear-gradient(135deg,
-        color-mix(in srgb, var(--color-gradient-1) 30%, var(--color-bg-alt)),
-        color-mix(in srgb, var(--color-gradient-2) 30%, var(--color-bg-alt))
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 6rem;
-      box-shadow: 0 0 80px -10px color-mix(in srgb, var(--color-accent) 50%, transparent),
-                  0 0 160px -20px color-mix(in srgb, var(--color-accent-2) 30%, transparent);
-      animation: float 6s ease-in-out infinite;
-      position: relative;
-      overflow: hidden;
-    }
-    .companion-orb::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%,
-        color-mix(in srgb, #fff 30%, transparent),
-        transparent 60%
-      );
-    }
-    .companion-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1.5px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
-      animation: ring-pulse 4s ease-in-out infinite;
-    }
-    .companion-ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
-    .companion-ring:nth-child(2) { width: 360px; height: 360px; animation-delay: 0.8s; }
-    .companion-ring:nth-child(3) { width: 420px; height: 420px; animation-delay: 1.6s; }
-    @keyframes ring-pulse {
-      0%, 100% { opacity: 0.4; transform: scale(1); }
-      50% { opacity: 0.15; transform: scale(1.04); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-16px); }
-    }
-
-    /* Benefit cards */
-    .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
-
-    /* How it works steps */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-      counter-reset: step-counter;
-    }
-    .step-card {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      position: relative;
-    }
-    .step-number {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--color-gradient-1), var(--color-gradient-2));
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.25rem;
-      box-shadow: 0 4px 16px color-mix(in srgb, var(--color-gradient-1) 40%, transparent);
-    }
-    .step-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-
-    @media (max-width: 900px) {
-      .companion-visual { display: none; }
-    }
-  </style>
+  <script>(function(){try{var t=localStorage.getItem('punkq-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-en="Skip to content">Siirry sisältöön</a>
 
-<a href="#main-content" class="skip-link"
-   data-fi="Siirry pääsisältöön" data-en="Skip to main content">Siirry pääsisältöön</a>
-
-<!-- ===== NAVIGATION ===== -->
-<nav class="nav" id="nav" role="navigation" aria-label="Päävalikko">
+<header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="AI Companion etusivu">
-      <div class="logo-mark" aria-hidden="true">AI</div>
-      <span>AI Companion</span>
+    <a class="brand" href="index.html" aria-label="AI Companion">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg></span>AI Companion
     </a>
-
-    <ul class="nav-links" role="list">
-      <li><a href="index.html" class="nav-link active" data-page="home"
-             data-fi="Koti" data-en="Home">Koti</a></li>
-      <li><a href="demo.html" class="nav-link" data-page="demo"
-             data-fi="Demo" data-en="Demo">Demo</a></li>
-      <li><a href="tech.html" class="nav-link" data-page="tech"
-             data-fi="Tekniikka" data-en="Tech">Tekniikka</a></li>
-    </ul>
-
-    <div class="nav-actions">
-      <div class="lang-switcher">
-        <select class="lang-select" aria-label="Kielivalinta / Language">
-          <option value="fi">🇫🇮 FI</option>
-          <option value="en">🇬🇧 EN</option>
-        </select>
-      </div>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Vaihda teema">
-        <span class="icon-sun" aria-hidden="true">☀️</span>
-        <span class="icon-moon" aria-hidden="true">🌙</span>
+    <nav class="nav-links" id="nav-links" aria-label="Sivut">
+      <a class="nav-link" href="index.html" aria-current="page" data-en="Home">Koti</a>
+      <a class="nav-link" href="demo.html" data-en="Demo">Demo</a>
+      <a class="nav-link" href="tech.html" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="btn btn-primary btn-sm nav-cta" href="mailto:support@punkq.com?subject=AI%20Companion%20%E2%80%93%20odotuslista" data-en="Join the waitlist">Odotuslistalle</a>
+      <select class="lang-select" aria-label="Kieli / Language">
+        <option value="fi">FI</option>
+        <option value="en">EN</option>
+      </select>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Vaihda teema / Toggle theme">
+        <span class="when-light"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#moon"/></svg></span><span class="when-dark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#sun"/></svg></span>
       </button>
+      <button class="icon-btn nav-burger" id="nav-burger" type="button" aria-label="Valikko / Menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#menu"/></svg></button>
     </div>
-
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Avaa valikko" aria-expanded="false" aria-controls="nav-mobile">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
   </div>
-</nav>
+</header>
 
-<!-- Mobile menu -->
-<div class="nav-mobile" id="nav-mobile" role="navigation" aria-label="Mobiilivalikko">
-  <a href="index.html" class="nav-link active" data-page="home"
-     data-fi="Koti" data-en="Home">Koti</a>
-  <a href="demo.html" class="nav-link" data-page="demo"
-     data-fi="Demo" data-en="Demo">Demo</a>
-  <a href="tech.html" class="nav-link" data-page="tech"
-     data-fi="Tekniikka" data-en="Tech">Tekniikka</a>
-  <div class="lang-switcher" style="margin-top:0.75rem;">
-    <select class="lang-select" aria-label="Kielivalinta / Language">
-      <option value="fi">🇫🇮 FI</option>
-      <option value="en">🇬🇧 EN</option>
-    </select>
-  </div>
-</div>
+<main id="main">
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="main-content">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-text">
-        <div class="hero-badge">
-          <div class="dot"></div>
-          <span data-fi="Tulossa pian" data-en="Coming soon">Tulossa pian</span>
-        </div>
-
-        <h1 class="hero-title"
-            data-fi="AI-kaveri<br>läheisellesi"
-            data-en="An AI Companion<br>for your loved one">
-          AI-kaveri<br>läheisellesi
-        </h1>
-
-        <p class="hero-subtitle"
-           data-fi="Puhuu kieltäsi luontevasti. Kuuntelee, vastaa ja oppii, aina lähellä."
-           data-en="Speaks your language naturally. Listens, responds and learns, always close by.">
-          Puhuu kieltäsi luontevasti. Kuuntelee, vastaa ja oppii, aina lähellä.
-        </p>
-
-        <div class="hero-cta">
-          <a href="demo.html" class="btn btn-primary btn-lg"
-             data-fi="Katso demo" data-en="See demo">Katso demo</a>
-          <a href="tech.html" class="btn btn-outline btn-lg"
-             data-fi="Lue lisää" data-en="Learn more">Lue lisää</a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-number">2+</div>
-            <div class="stat-label" data-fi="Kieltä" data-en="Languages">Kieltä</div>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="badge-dot"></span><span data-en="Coming soon">Tulossa pian</span></span>
+      <h1 data-en="Company and everyday help &lt;span class=&quot;hl&quot;&gt;for someone you love&lt;/span&gt;">Juttuseuraa ja arjen apua <span class="hl">läheisellesi</span></h1>
+      <p class="hero-sub" data-en="AI Companion is a talking touchscreen device for the home. It listens, answers and remembers. No apps and no keyboard, just speech.">AI Companion on puhuva kosketusnäyttölaite kotiin. Se kuuntelee, vastaa ja muistaa. Ei sovelluksia eikä näppäimistöä, pelkkää puhetta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:support@punkq.com?subject=AI%20Companion%20%E2%80%93%20odotuslista"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span data-en="Join the waitlist">Ilmoittaudu odotuslistalle</span></a>
+        <a class="btn btn-ghost" href="demo.html"><span data-en="Try the demo">Kokeile demoa</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+      </div>
+      <ul class="hero-points">
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#globe"/></svg><span data-en="Finnish and English">Suomi ja englanti</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#noads"/></svg><span data-en="No ads">Ei mainoksia</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#refresh"/></svg><span data-en="Updates itself">Päivittyy itsestään</span></li>
+      </ul>
+    </div>
+    <div class="hero-device">
+      <div class="tab5" role="img" aria-label="Piirros AI Companion -laitteesta / Illustration of the AI Companion device">
+        <div class="tab5-screen"><div class="scr">
+          <div class="scr-status">
+            <span class="grp"><span data-date></span></span>
+            <span class="grp"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#wifi"/></svg><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#battery"/></svg><span>82 %</span></span>
           </div>
-          <div class="stat-item">
-            <div class="stat-number">0</div>
-            <div class="stat-label" data-fi="Mainoksia" data-en="Ads">Mainoksia</div>
+          <div class="scr-page">
+            <div class="home">
+              <div class="home-clock" data-clock>12:00</div>
+              <div class="home-name" data-en="AI Companion">Tekoälykumppani</div>
+              <button class="home-mic" type="button" tabindex="-1" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button>
+              <div class="home-state" data-en="Tap and talk">Napauta ja puhu</div>
+            </div>
+            <div class="home-vol"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#volume"/></svg><span class="vol-track"></span></div>
           </div>
-          <div class="stat-item">
-            <div class="stat-number">24/7</div>
-            <div class="stat-label" data-fi="Käytettävissä" data-en="Available">Käytettävissä</div>
-          </div>
-        </div>
+        </div></div>
       </div>
-
-      <!-- Hero Visual -->
-      <div class="companion-visual reveal reveal-delay-2">
-        <div class="companion-ring"></div>
-        <div class="companion-ring"></div>
-        <div class="companion-ring"></div>
-        <div class="companion-orb">💬</div>
-      </div>
+      <p class="hero-caption" data-en="Illustration of the device's home screen.">Havainnekuva laitteen kotinäkymästä.</p>
     </div>
   </div>
 </section>
 
-<!-- ===== BENEFITS ===== -->
-<section class="section" id="benefits">
+<section class="section section-alt" id="ominaisuudet">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:3.5rem;">
-      <div class="section-label" data-fi="Miksi AI Companion" data-en="Why AI Companion">Miksi AI Companion</div>
-      <h2 data-fi="Aina läsnä, aina valmis juttelemaan"
-          data-en="Always there, ready to talk">Aina läsnä, aina valmis juttelemaan</h2>
-      <p class="text-muted" style="margin-top:0.75rem; max-width:54ch; margin-inline:auto;"
-         data-fi="Suunniteltu läheisillesi, helppo käyttää, lämmintä seuraa ja yksityinen."
-         data-en="Designed for the people you love, easy to use, warm company, and private.">
-        Suunniteltu läheisillesi, helppo käyttää, lämmintä seuraa ja yksityinen.
-      </p>
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-en="What it does">Mitä se tekee</span>
+      <h2 data-en="Always there, always time to talk">Aina paikalla, aina aikaa jutella</h2>
+      <p data-en="Made for people who would rather talk than tap a screen.">Tehty heille, jotka mieluummin puhuvat kuin näpyttelevät.</p>
     </div>
-
-    <div class="grid-3">
-      <div class="glass card reveal reveal-delay-1">
-        <div class="benefit-icon">🗣️</div>
-        <h3 data-fi="Puhuu eri kieliä" data-en="Speaks several languages">Puhuu eri kieliä</h3>
-        <p data-fi="Luonteva, luonnollinen puhe, ei konemaisuutta eikä vierasta aksenttia. Läheinen voi jutella omalla äidinkielellään."
-           data-en="Natural, fluent speech, no robotic tone or foreign accent. Your loved one can talk in their own language.">
-          Luonteva, luonnollinen puhe, ei konemaisuutta eikä vierasta aksenttia. Läheinen voi jutella omalla äidinkielellään.
-        </p>
-        <div class="lang-flags" aria-label="Tuetut kielet / Supported languages">
-          <span class="lang-flag">🇫🇮 <span data-fi="suomi" data-en="Finnish">suomi</span></span>
-          <span class="lang-flag">🇬🇧 <span data-fi="englanti" data-en="English">englanti</span></span>
-          <span class="lang-flag lang-flag-more" data-fi="lisää tulossa" data-en="more coming">lisää tulossa</span>
-        </div>
-      </div>
-      <div class="glass card reveal reveal-delay-2">
-        <div class="benefit-icon">🔒</div>
-        <h3 data-fi="Turvallinen ja yksityinen" data-en="Safe and private">Turvallinen ja yksityinen</h3>
-        <p data-fi="Ei mainoksia, ei profilointia, ei datan myyntiä. punkQ ei säilytä keskustelujasi. Puheen ymmärtämiseen laite käyttää pilvipohjaista tekoälypalvelua sen ehdoin. Laite muistaa sinulle tärkeät asiat, mutta muistot pysyvät laitteessa."
-           data-en="No ads, no profiling, no selling data. punkQ doesn't keep your conversations. To understand speech, the device uses a cloud AI provider under their terms. The device remembers what matters to you, but those memories stay on the device.">
-          Ei mainoksia, ei profilointia, ei datan myyntiä. punkQ ei säilytä keskustelujasi. Puheen ymmärtämiseen laite käyttää pilvipohjaista tekoälypalvelua sen ehdoin. Laite muistaa sinulle tärkeät asiat, mutta muistot pysyvät laitteessa.
-        </p>
-      </div>
-      <div class="glass card reveal reveal-delay-3">
-        <div class="benefit-icon">🎙️</div>
-        <h3 data-fi="Vain puhumalla" data-en="Just talk to it">Vain puhumalla</h3>
-        <p data-fi="Ei näppäimistöä, ei sovelluksia. Läheinen puhuu, AI-kaveri vastaa, niin yksinkertaista se on."
-           data-en="No keyboard, no apps. Your loved one talks, the AI Companion answers, it's that simple.">
-          Ei näppäimistöä, ei sovelluksia. Läheinen puhuu, AI-kaveri vastaa, niin yksinkertaista se on.
-        </p>
-      </div>
-      <div class="glass card reveal reveal-delay-1">
-        <div class="benefit-icon">📡</div>
-        <h3 data-fi="Toimii kotona" data-en="Works at home">Toimii kotona</h3>
-        <p data-fi="Yhdistää kodin WiFiin ja on heti valmis. Ei tarvita älypuhelinta, tietokonetta eikä muita laitteita."
-           data-en="Connects to home WiFi and is immediately ready. No smartphone, computer, or other devices needed.">
-          Yhdistää kodin WiFiin ja on heti valmis. Ei tarvita älypuhelinta, tietokonetta eikä muita laitteita.
-        </p>
-      </div>
-      <div class="glass card reveal reveal-delay-2">
-        <div class="benefit-icon">💛</div>
-        <h3 data-fi="Muistaa ja välittää" data-en="Remembers and cares">Muistaa ja välittää</h3>
-        <p data-fi="Muistaa aiemmat keskustelut ja sinulle tärkeät asiat. Oma nimi, luonne ja lämpö, kuin tuttu ystävä, jolla on aina aikaa."
-           data-en="Remembers past conversations and what matters to you. Its own name, personality and warmth, like a familiar friend who always has time.">
-          Muistaa aiemmat keskustelut ja sinulle tärkeät asiat. Oma nimi, luonne ja lämpö, kuin tuttu ystävä, jolla on aina aikaa.
-        </p>
-      </div>
-      <div class="glass card reveal reveal-delay-3">
-        <div class="benefit-icon">🔔</div>
-        <h3 data-fi="Arjen apuna" data-en="Everyday helper">Arjen apuna</h3>
-        <p data-fi="Muistutukset, sää, radio ja vastaukset arjen kysymyksiin. Pyydä ääneen, saat vastauksen heti."
-           data-en="Reminders, weather, radio and answers to everyday questions. Just ask out loud, you get an answer right away.">
-          Muistutukset, sää, radio ja vastaukset arjen kysymyksiin. Pyydä ääneen, saat vastauksen heti.
-        </p>
-      </div>
-
-      <div class="glass card reveal reveal-delay-1">
-        <div class="benefit-icon">🔄</div>
-        <h3 data-fi="Pysyy ajan tasalla" data-en="Stays up to date">Pysyy ajan tasalla</h3>
-        <p data-fi="Laite päivittyy itsestään taustalla. Uudet ominaisuudet, kielet ja tietoturva tulevat automaattisesti, ilman huoltoa."
-           data-en="The device updates itself in the background. New features, languages and security arrive automatically, with no maintenance.">
-          Laite päivittyy itsestään taustalla. Uudet ominaisuudet, kielet ja tietoturva tulevat automaattisesti, ilman huoltoa.
-        </p>
-      </div>
+    <div class="grid-2">
+      <article class="card reveal">
+        <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg></span>
+        <h3 data-en="Talks naturally">Juttelee luontevasti</h3>
+        <p data-en="A natural voice with its own name and character. You speak, it answers, and the conversation carries on like one with a friend.">Luonteva ääni, oma nimi ja luonne. Sinä puhut, se vastaa, ja keskustelu jatkuu kuin tutun kanssa.</p>
+        <ul class="tags"><li data-en="Finnish">suomi</li><li data-en="English">englanti</li><li data-en="more languages coming">lisää kieliä tulossa</li></ul>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon warm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#heart"/></svg></span>
+        <h3 data-en="Remembers what matters">Muistaa tärkeät asiat</h3>
+        <p data-en="It remembers earlier conversations and the things that matter to you: the grandchildren's names, the hobby, how yesterday went.">Muistaa aiemmat keskustelut ja sinulle tärkeät asiat: lastenlasten nimet, harrastukset ja sen, mitä eilen kuului.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#bell"/></svg></span>
+        <h3 data-en="Helps through the day">Auttaa arjessa</h3>
+        <p data-en="Ask out loud and it is done. It can also answer everyday questions.">Pyydä ääneen, niin asia hoituu. Se vastaa myös arjen kysymyksiin.</p>
+        <ul class="tags">
+          <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#bell"/></svg><span data-en="Alarms and reminders">Herätykset ja muistutukset</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg><span data-en="Calendar">Kalenteri</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#radio"/></svg><span data-en="Internet radio">Nettiradio</span></li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon warm"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#presence"/></svg></span>
+        <h3 data-en="Notices when you are there">Huomaa, kun olet paikalla</h3>
+        <p data-en="Presence sensing wakes the screen when you come in and lets the device rest when the room is empty. No buttons to find.">Läsnäolon tunnistus herättää näytön, kun tulet huoneeseen, ja päästää laitteen lepäämään, kun huone on tyhjä. Nappeja ei tarvitse etsiä.</p>
+      </article>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#battery"/></svg><div><strong data-en="Built-in battery">Sisäänrakennettu akku</strong><span data-en="Carry it from the kitchen to the living room without a cable.">Kulkee keittiöstä olohuoneeseen ilman johtoa.</span></div></div>
+      <div class="fact reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#refresh"/></svg><div><strong data-en="Automatic updates">Automaattiset päivitykset</strong><span data-en="New features arrive over WiFi. Nothing to install.">Uudet ominaisuudet tulevat WiFin kautta. Mitään ei tarvitse asentaa.</span></div></div>
+      <div class="fact reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#noads"/></svg><div><strong data-en="No ads, ever">Ei mainoksia, ei koskaan</strong><span data-en="No profiling and no selling of data.">Ei profilointia eikä tietojen myyntiä.</span></div></div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ===== HOW IT WORKS ===== -->
-<section class="section">
+<section class="section" id="paiva">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:3.5rem;">
-      <div class="section-label"
-           data-fi="Miten se toimii" data-en="How it works">Miten se toimii</div>
-      <h2 data-fi="Kolme askelta ja AI-kaveri on valmis"
-          data-en="Three steps and the AI Companion is ready">Kolme askelta ja AI-kaveri on valmis</h2>
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="A day together">Päivä yhdessä</span>
+      <h2 data-en="What an ordinary day can look like">Miltä tavallinen päivä voi näyttää</h2>
     </div>
-
-    <div class="steps-grid">
-      <div class="glass step-card reveal reveal-delay-1">
-        <div class="step-number">1</div>
-        <div class="step-icon">📦</div>
-        <h3 data-fi="Laita laite pöydälle" data-en="Place device on table">Laita laite pöydälle</h3>
-        <p class="text-muted"
-           data-fi="Kompakti laite sopii mihin tahansa kotiin. Kytke virta päälle."
-           data-en="A compact device that fits anywhere at home. Just plug it in.">
-          Kompakti laite sopii mihin tahansa kotiin. Kytke virta päälle.
-        </p>
+    <div class="day">
+      <div class="moment reveal">
+        <span class="moment-time"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#bell"/></svg>8.00</span>
+        <h3 data-en="A morning reminder">Aamun muistutus</h3>
+        <p class="quote ai" data-en="Good morning! It is time for your morning medicine.">Hyvää huomenta! On aamulääkkeiden aika.</p>
       </div>
-      <div class="glass step-card reveal reveal-delay-2">
-        <div class="step-number">2</div>
-        <div class="step-icon">📶</div>
-        <h3 data-fi="Yhdistä WiFiin" data-en="Connect to WiFi">Yhdistä WiFiin</h3>
-        <p class="text-muted"
-           data-fi="Nopea asetus kerran, sen jälkeen laite yhdistää automaattisesti."
-           data-en="Quick setup once, then the device connects automatically.">
-          Nopea asetus kerran, sen jälkeen laite yhdistää automaattisesti.
-        </p>
+      <div class="moment reveal">
+        <span class="moment-time"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#radio"/></svg>10.30</span>
+        <h3 data-en="Music with coffee">Musiikkia kahvin kanssa</h3>
+        <p class="quote" data-en="Play some radio.">Soita radiota.</p>
+        <p class="quote ai" data-en="Here comes your favourite station.">Tässä tulee suosikkikanavasi.</p>
       </div>
-      <div class="glass step-card reveal reveal-delay-3">
-        <div class="step-number">3</div>
-        <div class="step-icon">🗣️</div>
-        <h3 data-fi="Ala jutella" data-en="Start talking">Ala jutella</h3>
-        <p class="text-muted"
-           data-fi="Läheinen puhuu, AI-kaveri kuuntelee ja vastaa. Niin helppoa!"
-           data-en="Your loved one talks, the AI Companion listens and responds. That easy!">
-          Läheinen puhuu, AI-kaveri kuuntelee ja vastaa. Niin helppoa!
-        </p>
+      <div class="moment reveal">
+        <span class="moment-time"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#chat"/></svg>14.00</span>
+        <h3 data-en="A question and a chat">Kysymys ja juttuhetki</h3>
+        <p class="quote" data-en="How long do you boil new potatoes?">Kauanko uusia perunoita keitetään?</p>
+        <p class="quote ai" data-en="About fifteen minutes. Are you making them with dill?">Noin vartin verran. Teetkö niitä tillin kanssa?</p>
+      </div>
+      <div class="moment reveal">
+        <span class="moment-time"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#calendar"/></svg>18.00</span>
+        <h3 data-en="Tomorrow in order">Huominen järjestyksessä</h3>
+        <p class="quote" data-en="I have the dentist on Thursday at ten.">Minulla on hammaslääkäri torstaina kymmeneltä.</p>
+        <p class="quote ai" data-en="Added to the calendar.">Lisäsin sen kalenteriin.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ===== CTA ===== -->
-<section class="section">
-  <div class="container" style="text-align:center;">
-    <div class="reveal">
-      <div class="section-label"
-           data-fi="Haluatko lisätietoja" data-en="Want to learn more">Haluatko lisätietoja</div>
-      <h2 data-fi="Katso demo tai tutustu tekniikkaan"
-          data-en="Watch the demo or explore the tech">Katso demo tai tutustu tekniikkaan</h2>
-      <p class="text-muted" style="max-width:50ch; margin-inline:auto; margin-bottom:2.5rem; margin-top:1rem; font-size:1.05rem;"
-         data-fi="AI Companion on rakennettu läheisille, aikuisille ja koko perheelle. Turvallinen, monikielinen ja aina saatavilla."
-         data-en="AI Companion is built for the people you love, adults and the whole family. Safe, multilingual, and always available.">
-        AI Companion on rakennettu läheisille, aikuisille ja koko perheelle. Turvallinen, monikielinen ja aina saatavilla.
-      </p>
-      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-        <a href="demo.html" class="btn btn-primary btn-lg"
-           data-fi="Katso demo" data-en="See demo">Katso demo</a>
-        <a href="tech.html" class="btn btn-outline btn-lg"
-           data-fi="Tekniset tiedot" data-en="Technical info">Tekniset tiedot</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer" role="contentinfo">
+<section class="section section-alt" id="kayttoonotto">
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="nav-logo" style="margin-bottom:0.75rem;" aria-hidden="true">
-          <div class="logo-mark">AI</div>
-          <span>AI Companion</span>
-        </div>
-        <p data-fi="AI-kaveri läheisellesi, turvallinen, monikielinen, aina saatavilla."
-           data-en="An AI Companion for your loved one, safe, multilingual, always available.">
-          AI-kaveri läheisellesi, turvallinen, monikielinen, aina saatavilla.
-        </p>
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-en="Getting started">Käyttöönotto</span>
+      <h2 data-en="Set up once, then just talk">Käyttöönotto kerran, sen jälkeen vain puhetta</h2>
+    </div>
+    <div class="steps">
+      <div class="card step reveal">
+        <h3 data-en="Connect it to WiFi">Liitä kodin WiFiin</h3>
+        <p data-en="The device is connected to the home WiFi once, using a phone or a computer. A family member can do this in a few minutes, before the device is handed over.">Laite liitetään kodin WiFi-verkkoon kerran puhelimella tai tietokoneella. Läheinen voi tehdä sen muutamassa minuutissa jo ennen kuin laite annetaan käyttäjälle.</p>
       </div>
-      <div class="footer-col">
-        <h4 data-fi="Sivut" data-en="Pages">Sivut</h4>
-        <a href="index.html" data-fi="Koti" data-en="Home">Koti</a>
-        <a href="demo.html" data-fi="Demo" data-en="Demo">Demo</a>
-        <a href="tech.html" data-fi="Tekniikka" data-en="Tech">Tekniikka</a>
+      <div class="card step reveal">
+        <h3 data-en="Put it on the table">Laita pöydälle</h3>
+        <p data-en="Plug in the USB-C cable. Thanks to the battery it also moves with you from room to room.">Kytke USB-C-johto. Akun ansiosta laite kulkee mukana myös huoneesta toiseen.</p>
       </div>
-      <div class="footer-col">
-        <h4 data-fi="Yritys" data-en="Company">Yritys</h4>
-        <a href="https://punkq.com" data-fi="punkQ.com" data-en="punkQ.com">punkQ.com</a>
+      <div class="card step reveal">
+        <h3 data-en="Start talking">Ala jutella</h3>
+        <p data-en="From here on no phone and no apps are needed. Speak, and the companion answers.">Tästä eteenpäin ei tarvita puhelinta eikä sovelluksia. Puhu, niin kaveri vastaa.</p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span data-fi="© 2026 punkQ. Kaikki oikeudet pidätetään."
-            data-en="© 2026 punkQ. All rights reserved.">© 2026 punkQ. Kaikki oikeudet pidätetään.</span>
-      <span data-fi="Tehty läheisiä varten"
-            data-en="Made for the people you love">Tehty läheisiä varten</span>
+  </div>
+</section>
+
+<section class="section" id="yksityisyys">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-en="Privacy">Yksityisyys</span>
+      <h2 data-en="In plain words: where your data goes">Suoraan sanottuna: minne tietosi menevät</h2>
+      <p data-en="A device that listens in someone's home has to be open about what it does.">Kotona kuuntelevan laitteen pitää kertoa avoimesti, mitä se tekee.</p>
     </div>
+    <ul class="privacy-list">
+      <li class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mic"/></svg><div><strong data-en="Conversations">Keskustelut</strong><span data-en="punkQ does not record or store conversations. To understand and produce speech, the audio is processed by a cloud AI service under that provider's terms.">punkQ ei nauhoita eikä tallenna keskusteluja. Puheen ymmärtämistä ja tuottamista varten ääni käsitellään pilvipohjaisessa tekoälypalvelussa palveluntarjoajan ehtojen mukaisesti.</span></div></li>
+      <li class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#heart"/></svg><div><strong data-en="Memories">Muistot</strong><span data-en="Memories are stored on the device, not on punkQ's servers. During a conversation the AI service uses them so the companion can remember. You can view and delete them.">Muistot tallentuvat laitteeseen, eivät punkQ:n palvelimille. Keskustelun aikana tekoälypalvelu käyttää niitä, jotta kaveri muistaa. Voit katsoa ja poistaa niitä.</span></div></li>
+      <li class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#presence"/></svg><div><strong data-en="Presence sensing">Läsnäolon tunnistus</strong><span data-en="Presence is worked out inside the device. No picture or sensor data is saved or sent anywhere, and you can switch the sensing off.">Läsnäolo päätellään laitteessa itsessään. Kuvaa tai anturitietoa ei tallenneta eikä lähetetä minnekään, ja tunnistuksen voi kytkeä pois.</span></div></li>
+      <li class="reveal"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#refresh"/></svg><div><strong data-en="Updates">Päivitykset</strong><span data-en="To update itself the device reports technical information to our update service, such as its software version and health. Never the content of conversations.">Päivityksiä varten laite kertoo päivityspalvelullemme teknisiä tietoja, kuten ohjelmistoversion ja laitteen kunnon. Ei koskaan keskustelujen sisältöä.</span></div></li>
+    </ul>
+    <a class="more-link reveal" href="tech.html#yksityisyys"><span data-en="Read the full description">Lue koko kuvaus</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="section section-alt" id="ukk">
+  <div class="narrow">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-en="Questions">Kysymyksiä</span>
+      <h2 data-en="Frequently asked">Usein kysyttyä</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary data-en="Who is it for?">Kenelle se on tarkoitettu?</summary>
+        <p data-en="For anyone who enjoys company and would rather talk than use a screen: an elderly parent, a grandparent, or the whole family.">Kaikille, jotka kaipaavat juttuseuraa ja mieluummin puhuvat kuin käyttävät ruutua: ikääntyvälle vanhemmalle, isovanhemmalle tai koko perheelle.</p>
+      </details>
+      <details>
+        <summary data-en="What does the device need?">Mitä laite tarvitsee?</summary>
+        <p data-en="Home WiFi and a USB-C power supply. The battery lets it run for a while without the cable.">Kodin WiFi-verkon ja USB-C-virran. Akun ansiosta se toimii jonkin aikaa myös ilman johtoa.</p>
+      </details>
+      <details>
+        <summary data-en="Is a smartphone needed?">Tarvitaanko älypuhelinta?</summary>
+        <p data-en="Only for the one-time setup, when the device is connected to WiFi. A family member can do it. Everyday use needs no phone and no apps.">Vain kertaluonteisessa käyttöönotossa, kun laite liitetään WiFiin. Sen voi tehdä läheinen. Arjen käyttöön ei tarvita puhelinta eikä sovelluksia.</p>
+      </details>
+      <details>
+        <summary data-en="Which languages does it speak?">Mitä kieliä se puhuu?</summary>
+        <p data-en="Finnish and English. The device's screen follows the same language. More languages are on the way.">Suomea ja englantia. Myös laitteen näyttö on valitulla kielellä. Lisää kieliä on tulossa.</p>
+      </details>
+      <details>
+        <summary data-en="Does it work without the internet?">Toimiiko se ilman internetiä?</summary>
+        <p data-en="Conversation needs an internet connection. If the connection drops, the device says so on its screen and carries on when the connection is back.">Keskustelu tarvitsee internet-yhteyden. Jos yhteys katkeaa, laite kertoo siitä näytöllä ja jatkaa, kun yhteys palaa.</p>
+      </details>
+      <details>
+        <summary data-en="Is it a safety alarm or a medical device?">Onko se turvaranneke tai lääkinnällinen laite?</summary>
+        <p data-en="No. AI Companion is company and everyday help. It does not call for help in an emergency and does not replace care or a safety alarm.">Ei. AI Companion on juttuseuraa ja arjen apua. Se ei hälytä apua hätätilanteessa eikä korvaa hoitoa tai turvaranneketta.</p>
+      </details>
+      <details>
+        <summary data-en="What does it cost and when can I get one?">Mitä se maksaa ja milloin sen saa?</summary>
+        <p data-en="Price and availability will be announced later. People on the waitlist hear first.">Hinta ja saatavuus kerrotaan myöhemmin. Odotuslistalla olevat kuulevat ensimmäisinä.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="odotuslista">
+  <div class="container">
+    <!-- Ordering: when sales open, the Lemon Squeezy checkout button replaces the waitlist button below. -->
+    <div class="cta reveal">
+      <h2 data-en="Want to be among the first?">Haluatko ensimmäisten joukkoon?</h2>
+      <p data-en="Send us an email and we will let you know when AI Companion becomes available.">Lähetä meille sähköpostia, niin kerromme, kun AI Companion tulee saataville.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:support@punkq.com?subject=AI%20Companion%20%E2%80%93%20odotuslista"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#mail"/></svg><span data-en="Join the waitlist">Ilmoittaudu odotuslistalle</span></a>
+        <a class="btn btn-ghost" href="demo.html"><span data-en="Try the demo">Kokeile demoa</span><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>AI Companion</strong> · <span data-en="Company and everyday help for the people you care about.">Juttuseuraa ja arjen apua läheisillesi.</span><br>
+      <span>© 2026 punkQ.</span> <span data-en="All rights reserved.">Kaikki oikeudet pidätetään.</span>
+    </div>
+    <nav class="footer-links" aria-label="Alatunniste">
+      <a href="index.html" data-en="Home">Koti</a>
+      <a href="demo.html" data-en="Demo">Demo</a>
+      <a href="tech.html" data-en="Tech &amp; privacy">Tekniikka ja yksityisyys</a>
+      <a href="mailto:support@punkq.com" data-en="Contact">Ota yhteyttä</a>
+      <a href="https://punkq.com">punkQ.com</a>
+    </nav>
   </div>
 </footer>
 
