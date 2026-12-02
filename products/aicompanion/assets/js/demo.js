@@ -12,14 +12,14 @@
   /* ---------- Views ---------- */
   const PAGES = [
     { id: 'calendar', icon: 'calendar', fi: 'Kalenteri', en: 'Calendar' },
+    { id: 'radio', icon: 'radio', fi: 'Radio', en: 'Radio' },
     { id: 'alarms', icon: 'bell', fi: 'Herätykset', en: 'Alarms' },
     { id: 'home', icon: 'home', fi: 'Koti', en: 'Home' },
-    { id: 'radio', icon: 'radio', fi: 'Radio', en: 'Radio' },
     { id: 'settings', icon: 'sliders', fi: 'Asetukset', en: 'Settings' },
     { id: 'sleep', icon: 'moon', fi: 'Lepotila', en: 'Sleep' },
     { id: 'about', icon: 'info', fi: 'Tietoja', en: 'About' },
   ];
-  let page = 2;
+  let page = 3; /* Home */
 
   function go(i) {
     page = Math.max(0, Math.min(PAGES.length - 1, i));
