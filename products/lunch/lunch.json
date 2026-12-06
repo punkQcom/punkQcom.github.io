@@ -1,35 +1,35 @@
 {
- "updated": "30.11. klo 17.25",
+ "updated": "6.12. klo 21.35",
  "format": 6,
  "rendered": [
-  "2026-11-30",
-  "2026-12-01",
-  "2026-12-02",
-  "2026-12-03",
-  "2026-12-04"
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
  ],
  "seen": {},
  "images": {
-  "2026-49": "https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b097c351b23c1f96a1782fa_vko%2049%20Hansa%20ig.png"
+  "2026-50": "https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b12b9cef42ec5631968b965_vko%2050%20Hansa%20ig.png"
  },
  "days": {
-  "2026-11-30": {
+  "2026-12-07": {
    "linja": {
     "lines": [
-     "Paahdettua juures–Koskenlaskijakeittoa L,G",
-     "Spaghetti bolognesea, parmesaania ja rucolaa L",
-     "Tandoori-marinoituja kanan reisipaloja ja tsatsikia L,G",
-     "Bellmanin pyttipannua ja Kolmosen ketsuppia L,G",
-     "Friteerattuja bataattilohkoja ja lime-aiolia M,G",
-     "Teriyaki-paahdettuja herkkusieniä ja seesamia M,G,V",
-     "Jälkiruokalajitelma L"
+     "Juures-koskenlaskijakeittoa L,G",
+     "Kermaista aurinkotomaatti-kanapastaa, parmesaania ja rucolaa L",
+     "Uunimakkaraa, cheddarkastiketta ja tomaatti-sipulisalsaa L,G",
+     "Yrtti-valkosipulimarinoituja kanan paistileikkeitä ja ranch-dippiä L,G",
+     "Juures-perunamuusia L,G",
+     "Paahdettua porkkanaa ja chili-hunajaa M,G",
+     "Jälkiruokalajitelma L,(G)"
     ]
    },
    "varikko": {
     "lines": [
-     "Paneroitua broileria, sweet chili majoneesi, ranskalaiset (L,G)",
-     "Nakkistroganoff, perunamuusi (L,G)",
-     "Dominorahka (L) Glut jälkiruoka keittiöstä"
+     "Uunimakkara juustolla ja kasviksilla (L,G)",
+     "Jauhelihakastike (L) perunamuusi (L,G)",
+     "Hedelmärahka (L,G)"
     ]
    },
    "herkku": {
@@ -37,57 +37,60 @@
      {
       "title": "Päivä keitto 11,50€",
       "items": [
-       "Metsäsienikeittoa (l, g), runsas salaattipöytä"
+       "Jauhelihakeittoa (l, g),, runsas salaattibuffet"
       ]
      },
      {
       "title": "Noutopöytä 13,80€",
       "items": [
-       "Possun uunipaistia kastikkeessa (l, g)",
-       "Olivian kanaa (l, g)",
-       "Janssonin kiusaus (l, g)"
+       "Mureaa possun uunilihaa (l, g)",
+       "Uunimakkaraa (l, g)",
+       "Fish & chips (l)"
       ]
      },
      {
       "title": "Päivän leike 15,90€",
       "items": [
-       "Lehtipihvi possusta (l)"
+       "Possupihvi, maustevoi (l)"
       ]
      },
-     "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Hedelmäsalaatti (l, g)"
+     "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannacotta (l, g)"
     ]
    },
    "siskot": {
     "lines": [
-     "Pippuripossu (L.G.)",
-     "Paistetut muikut(L.)&tilli-kermaviilikastike(L.G.)",
-     "Kanaa tikka-masala(L.G.)",
-     "Puolukkarahka (L.G.)"
+     "Olutpossupata(L.G.)",
+     "Puna-ahvenfileet smetanakastikkeessa(L.G.)",
+     "Broileria pestokastikkeessa(L.G.)",
+     "Ananasrahka(L.G.)"
     ]
    },
    "gatorade": {
     "lines": [
-     "Ei lounasta – TPS-lounas on tauolla koko viikon (30.11.–4.12.)"
+     "Lihamureketta, dijon-kermakastiketta ja perunaa (L, G)",
+     "Paneroituja kalaleikkeitä ja remouladea (L)",
+     "Falafelpihvejä (V, G)",
+     "Maa-artisokkakeittoa (L, G)"
     ]
    }
   },
-  "2026-12-01": {
+  "2026-12-08": {
    "linja": {
     "lines": [
-     "Paahdettua maa-artisokkakeittoa L,G",
-     "Paprika-fetapastaa, paahdettua tomaattia ja basilikaa L",
-     "Pitkään haudutettua härän briskettiä & pippurikastiketta L,G",
-     "Rapeaksi paneroituja kanaleikkeitä ja chili-hunajamajoneesia L",
-     "Paahdettuja perunoita M, G",
-     "Paahdettua porkkanaa ja yrttiöljyä M, G",
-     "Suklaakakkua ja Marianne-cremeä L,G"
+     "Kermaista savulohikeittoa ja tilliöljyä L,G",
+     "Kaalilaatikkoa ja sokeroitua puolukkaa L,G",
+     "Grillipihvejä ja grillivoita L,G",
+     "Paahdettua kananrintaa ja bearnaisekastiketta L,G",
+     "Yrttisuolassa paahdettua perunaa M,G",
+     "Kukkakaaliwingssejä ja sour cream onion-dippiä L,G",
+     "Marjarahkaa ja paahdettua valkosuklaata L,G"
     ]
    },
    "varikko": {
     "lines": [
-     "Talon jauhelihapihvit (L) rosepippurikastikeessa, paahdetut perunat(L,G) Glut pullat keittiöstä",
-     "Lohikiusaus (L,G)",
-     "Raparperikiisseli, kermavaahto (L,G)"
+     "Talon cheddar-jauhelihapihvit (L) paahdetut perunat(L,G) Glut pihvit keittiöstä",
+     "Paistetut muikut (L)valkosipulimajoneesi, perunamuusi (L,G)",
+     "Vaniljakiisseli, hillo (L,G)"
     ]
    },
    "herkku": {
@@ -105,51 +108,54 @@
      {
       "title": "Noutopöytä 13,80€",
       "items": [
-       "Jauhelihapihvejä (l, g)",
-       "Makkarakastiketta (l, g)",
+       "Feta- lihapyörykät kastikkeessa (l, g)",
+       "Broilerikiusaus (l, g)",
        "Pariloitua maksaa ja puolukkaa (l, g)"
       ]
      },
      {
       "title": "Päivän leike 16,90€",
       "items": [
-       "Metsästäjän härkää (l, g)"
+       "Lehtipihvi (l, g)"
       ]
      },
-     "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Mangorahka (l, g)"
+     "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Ananasrahkaa (l, g)"
     ]
    },
    "siskot": {
     "lines": [
-     "Chili con carne (L.G.)",
-     "Paneroitu broilerileike(L.) & tulista salsamajoa(L.G.)",
-     "Possua chilikastike ( M.G.)",
-     "Mustikkapiirakka (L.G.)"
+     "Naudanliha stroganoff (L.G.)",
+     "Kanafileetä paholaisenkastikkeessa(L.G.)",
+     "Peking possua (M.G.)",
+     "Raparperipiirakka(L.G.)"
     ]
    },
    "gatorade": {
     "lines": [
-     "Ei lounasta – TPS-lounas on tauolla koko viikon (30.11.–4.12.)"
+     "Gratinoitua uunimakkaraa ja perunamuusia (L, G)",
+     "Kanakiusausta (L, G)",
+     "Aurajuusto punajuuria (L, G)",
+     "Porkkana-inkiväärikeittoa (L, G)"
     ]
    }
   },
-  "2026-12-02": {
+  "2026-12-09": {
    "linja": {
     "lines": [
-     "Samettista bataatti-tuorejuustokeittoa L,G",
-     "Kolmen juuston pastaa, chili-hunajaa ja rucolaa L",
-     "Uunilohta, piparjuuri-sitruunacrèmeä ja tilliä L,G",
-     "Talon lihapullia ja kermaista sipulikastiketta L,G",
-     "Ruskistetulla voilla maustettua perunamuusia L,G",
-     "Balsamicolla paahdettua punajuurta M,G",
-     "Mustikkamoussea ja valkosuklaata L,G"
+     "Savuporo-sulatejuustokeittoa L,G",
+     "Kermaista lihapullaspaghettia, parmesaania ja rucolaa L",
+     "Paneroitua puna-ahventa & kananmuna-tartarkastiketta L",
+     "Riistakäristystä ja puolukkasylttyä L,G",
+     "Kermaista perunamuusia L,G",
+     "Hunaja-timjamipaahdettuja säräjuureksia M,G",
+     "Toscapiirakkaa L (sis.manteli)"
     ]
    },
    "varikko": {
     "lines": [
-     "Broilerin luuton koipireisi, currykastike, keitetty riisi (L,G)",
-     "Nyhtöpossu BBQ, ristikkoperunat (L,G)",
-     "Marjapiirakkaa, vaniljavaahto (L) Gluteeniton jälkiruoka keittiöstä"
+     "Mureat possunpihvit, kouruperunat, bearnaisekastike (L,G)",
+     "Broileria tikka masala, basmatiriisi (L,G)",
+     "Maisemakahvilan raparperipiirakkaa (L) Glut jälkiruoka keittiöstä"
     ]
    },
    "herkku": {
@@ -161,7 +167,7 @@
      {
       "title": "Päivä keitto 11,50€",
       "items": [
-       "Nakkikeitto (l, g), runsas salaattibuffet, saaristolaisleipää"
+       "Suppilovahverokeittoa (l, g), runsas salaattibuffet, saaristolaisleipää"
       ]
      },
      {
@@ -175,43 +181,44 @@
      {
       "title": "Päivän leike 16,90€",
       "items": [
-       "Valkosipulihärkää (l, g)"
+       "Sipulipihvi (l, g)"
       ]
      },
-     "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka,Mustikka- omenavispipuuro (l)"
+     "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Suklaamousse"
     ]
    },
    "siskot": {
     "lines": [
-     "Ylikypsää kassler pihvit ja punaviinikastiketta(L.G.)",
-     "Naudanjauhelihabolognesekastike(L.G.)&spagetti(L.)",
-     "Broilerinfilepalaa napolin tapaan(L.G.)",
+     "Mehevä porsaan ulkofileet uunissa rosepippurikermakastike (L.G.)",
+     "Igorin broileria(L.G.)",
+     "Häränlihaa kungpo (M.G.)",
      "Kermainen lohikeitto( L.G. )",
-     "Appelsiini-vaniljariisi (L.G.)"
+     "Mansikkakiisseli (M.G.) ja kermavaahto(L.G.)"
     ]
    },
    "gatorade": {
     "lines": [
-     "Ei lounasta – TPS-lounas on tauolla koko viikon (30.11.–4.12.)"
+     "Tacobuffet, mausteista jauhelihaa, sweet chili-kanaa, mausteista soijaa, creme fraichea, guacamolea yms. (L, G)",
+     "Linssikeittoa (V, G)"
     ]
    }
   },
-  "2026-12-03": {
+  "2026-12-10": {
    "linja": {
     "lines": [
-     "Perinteistä hernekeittoa M, G",
-     "Kermaista savuporopastaa ja timjamiöljyä L",
-     "Ylikypsää härän niskaa & punaviinikastiketta L,G",
-     "Frittikanaa ja currymajoneesia L",
-     "Valkosipulikermaperunoita L,G",
-     "Paahdettua paprikaa, balsamicoa ja cashewpähkinää M,G (sis.pähkinä)",
-     "Lettuja, vadelmahilloa ja kermavaahtoa L"
+     "Samettista herkkusienikeittoa L,G",
+     "Gyoza-nyyttejä ja red curry-kastiketta L",
+     "Ylikypsää härän briskettiä ja viherpippuri-koskenlaskijakastiketta L,G",
+     "Paahdettua kanan sisäfilettä, aasialaista BBQ-kastiketta ja seesamia L,G",
+     "Friteerattuja lohkoperunoita ja aiolia M,G",
+     "Paahdettua kukkakaalia ja sitruunaöljyä M,G,V",
+     "Lettuja, kuningatarhilloa ja kermavaahtoa L"
     ]
    },
    "varikko": {
     "lines": [
-     "Paneroitua kalaa(L) tilli-kermaviili, keitetyt perunat (L,G)",
-     "Makkaramix, perunamuusi (L,G) Ryynäri ei ole Glut",
+     "Naudan paistia pippurikastikkeessa, lohkoperunat (L,G)",
+     "Pyttipannu, paistettu kananmuna (L,G)",
      "Hernekeitto (M,G)",
      "Pannukakku(L) hillo, kermavaahto (L,G) Gluteeniton jälkiruoka keittiöstä"
     ]
@@ -231,15 +238,15 @@
      {
       "title": "Noutopöytä 13,80€",
       "items": [
-       "Pippurista possupataa (l, g)",
-       "Rukiiset, voissa paistetut muikut (l)",
-       "Uuniperunat, broileri- fetatäyte (l, g)"
+       "Lasagne (l)",
+       "Frittikanaa, tsatsikia (l)",
+       "Sinappiset silakkarullat (l, g)"
       ]
      },
      {
       "title": "Päivän leike 16,90€",
       "items": [
-       "Wienin leike (l)"
+       "Possupihvi, bearnaise (l, g)"
       ]
      },
      "Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannaria, hilloa ja kermavaahtoa (l)"
@@ -247,37 +254,38 @@
    },
    "siskot": {
     "lines": [
-     "Possun ulkofilettä bearnaisekastikkeessa (L.G.)",
-     "Broileripaistia kookos-tandoorikastikkeessa(M.G.)",
-     "Teriyaki häränlihaa (M.G.)",
+     "Paahdettua porsaan kasslerpihvi hoisinkastikkeessa(M.G.)",
+     "Aurajuusto broileria ( L.G.)",
+     "Häränlihaa ja sipuli(M.G.)",
      "Hernekeitto (M.G.)",
      "Pannukakku (L.) ja hillolla ja kermavaahdolla(L.G.)"
     ]
    },
    "gatorade": {
     "lines": [
-     "Ei lounasta – TPS-lounas on tauolla koko viikon (30.11.–4.12.)"
+     "Karjalanpaistia ja juuresmuusia (L, G)",
+     "Rapupastaa (L)",
+     "Kasvisröstejä (M, G)",
+     "Hernekeittoa (M, G) ja pannukakkua lisukkeineen (L)"
     ]
    }
   },
-  "2026-12-04": {
+  "2026-12-11": {
    "linja": {
     "lines": [
-     "Tomaatti-vuohenjuustokeitto VL,G",
-     "Mac & cheese, rapeaa sipulia ja jalapeñoa L",
-     "Grillattuja porsaan ulkofilepihvejä & café de Paris -voita L,G",
-     "Paahdettua kanan sisäfilettä ja South Caroline-kastiketta L,G",
-     "Steakhouse-ranskalaisia M,G",
-     "Aiolia ja chilimajoneesia M,G",
-     "Paahdettua maissia, valkosipulia ja limeä M,G",
-     "Turkinpippurirahkaa L,G"
+     "Paahdettua palsternakka sinihomejuustokeittoa L,G",
+     "Vuohenjuusto-paprikapastaa, mehustettua tomaattia ja basilikaa VL",
+     "Paneroituja porsaanleikkeitä ja jalapenomajoneesia L",
+     "Hot wingssejä ja aurajuustocremeä L,G",
+     "Paahdettua grilliperunaa ja BBQ-kermaviiliä L,G",
+     "Balsamico-paahdettuja kirsikkatomaatteja, fetaa ja pinaattia L,G",
+     "Suklaapannacottaa ja minttusiirappia L,G"
     ]
    },
    "varikko": {
     "lines": [
-     "Pizzaperjantai",
-     "Porsaan lehtipihvi, frittiperunat, maustevoi (L,G)",
-     "Jäätelöä kinuskikastikkeella (G) Laktoositon jäätelö kassalta"
+     "Grillipihvit, frittiperunat (L,G)",
+     "Omarmousse (L,G)"
     ]
    },
    "herkku": {
@@ -289,13 +297,13 @@
      {
       "title": "Päivä keitto 11,50€",
       "items": [
-       "Pekonista tomaattikeittoa (l, g),, runsas salaattibuffet"
+       "Koskenlaskijan porokeittoa (l, g), runsas salaattibuffet"
       ]
      },
      {
       "title": "Noutopöytä 13,80€",
       "items": [
-       "Possunleike bearnaise (l, g keit.)",
+       "Katkarapu- savulohipasta (l, g keit.)",
        "Wingsejä, auradippi (l, g), hampurilaisia (l, g keit.)",
        "Hodareita (l), sipulirenkaat (l), ranskalaisia (l, g)"
       ]
@@ -311,50 +319,86 @@
    },
    "siskot": {
     "lines": [
-     "Tomaattista kebabbia(L.G.)",
-     "Pekoninakit(L.G.)",
-     "Kungpo kanaa(M.G.)",
-     "Browniekakku (L.G.)"
+     "Pyttipannu ＆ paistettu muna(L.G.)",
+     "Naudanjauheliha-makaronilaatikko(L.)",
+     "Kanaa chilikastike ( M.G.)",
+     "Mantelikakku(L.))"
     ]
    },
    "gatorade": {
     "lines": [
-     "Ei lounasta – TPS-lounas on tauolla koko viikon (30.11.–4.12.)"
+     "Jauhelihalasagne (L)",
+     "Huli huli-kanaa, ranch-kastiketta ja riisiä (L, G)",
+     "Melanzanea (L, G)",
+     "Myskikurpitsakeittoa (L, G)",
+     "TPS-lounas palvelee jälleen arkisin Gatorade Centerissä",
+     "Mausta, terveellisyydestä ja monipuolisuudestaan tuttu lounas on tarjolla Gatorade Centerissä \"jääkiekkokauden aikana\" Aura Premium Loungessa arkisin klo 11.00–14.00.",
+     "Muistathan, että lounaan yhteydessä on mahdollista usein myös seurata Liiga-joukkueen päivittäisiä jääharjoituksia joukkueen aikatauluista ja muista tapahtumista riippuen."
     ]
    }
   },
-  "2026-12-07": {
+  "2026-12-14": {
    "linja": {},
+   "gatorade": {},
    "varikko": {},
    "herkku": {},
    "siskot": {}
   },
-  "2026-12-08": {
+  "2026-12-15": {
    "linja": {},
+   "gatorade": {},
    "varikko": {},
    "herkku": {},
    "siskot": {}
   },
-  "2026-12-09": {
+  "2026-12-16": {
    "linja": {},
+   "gatorade": {},
    "varikko": {},
    "herkku": {},
    "siskot": {}
   },
-  "2026-12-10": {
+  "2026-12-17": {
    "linja": {},
+   "gatorade": {},
    "varikko": {},
    "herkku": {},
    "siskot": {}
   },
-  "2026-12-11": {
+  "2026-12-18": {
    "linja": {},
+   "gatorade": {},
    "varikko": {},
    "herkku": {},
    "siskot": {}
   }
  },
  "feed": [
+  {
+   "date": "2026-12-11",
+   "title": "Lounas pe 11.12.2026",
+   "html": "<p><strong>Lounaslista perjantai 11.12.2026</strong> · viikko 50</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Paahdettua palsternakka sinihomejuustokeittoa L,G</li><li>Vuohenjuusto-paprikapastaa, mehustettua tomaattia ja basilikaa VL</li><li>Paneroituja porsaanleikkeitä ja jalapenomajoneesia L</li><li>Hot wingssejä ja aurajuustocremeä L,G</li><li>Paahdettua grilliperunaa ja BBQ-kermaviiliä L,G</li><li>Balsamico-paahdettuja kirsikkatomaatteja, fetaa ja pinaattia L,G</li><li>Suklaapannacottaa ja minttusiirappia L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Jauhelihalasagne (L)</li><li>Huli huli-kanaa, ranch-kastiketta ja riisiä (L, G)</li><li>Melanzanea (L, G)</li><li>Myskikurpitsakeittoa (L, G)</li><li>TPS-lounas palvelee jälleen arkisin Gatorade Centerissä</li><li>Mausta, terveellisyydestä ja monipuolisuudestaan tuttu lounas on tarjolla Gatorade Centerissä &quot;jääkiekkokauden aikana&quot; Aura Premium Loungessa arkisin klo 11.00–14.00.</li><li>Muistathan, että lounaan yhteydessä on mahdollista usein myös seurata Liiga-joukkueen päivittäisiä jääharjoituksia joukkueen aikatauluista ja muista tapahtumista riippuen.</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Grillipihvit, frittiperunat (L,G)</li><li>Omarmousse (L,G)</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Koskenlaskijan porokeittoa (l, g), runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Katkarapu- savulohipasta (l, g keit.)</li><li>Wingsejä, auradippi (l, g), hampurilaisia (l, g keit.)</li><li>Hodareita (l), sipulirenkaat (l), ranskalaisia (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Pippuripihvi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Hätävara (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Pyttipannu ＆ paistettu muna(L.G.)</li><li>Naudanjauheliha-makaronilaatikko(L.)</li><li>Kanaa chilikastike ( M.G.)</li><li>Mantelikakku(L.))</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b12b9cef42ec5631968b965_vko%2050%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Lounas to 10.12.2026",
+   "html": "<p><strong>Lounaslista torstai 10.12.2026</strong> · viikko 50</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Samettista herkkusienikeittoa L,G</li><li>Gyoza-nyyttejä ja red curry-kastiketta L</li><li>Ylikypsää härän briskettiä ja viherpippuri-koskenlaskijakastiketta L,G</li><li>Paahdettua kanan sisäfilettä, aasialaista BBQ-kastiketta ja seesamia L,G</li><li>Friteerattuja lohkoperunoita ja aiolia M,G</li><li>Paahdettua kukkakaalia ja sitruunaöljyä M,G,V</li><li>Lettuja, kuningatarhilloa ja kermavaahtoa L</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Karjalanpaistia ja juuresmuusia (L, G)</li><li>Rapupastaa (L)</li><li>Kasvisröstejä (M, G)</li><li>Hernekeittoa (M, G) ja pannukakkua lisukkeineen (L)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Naudan paistia pippurikastikkeessa, lohkoperunat (L,G)</li><li>Pyttipannu, paistettu kananmuna (L,G)</li><li>Hernekeitto (M,G)</li><li>Pannukakku(L) hillo, kermavaahto (L,G) Gluteeniton jälkiruoka keittiöstä</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Hernekeittoa (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Lasagne (l)</li><li>Frittikanaa, tsatsikia (l)</li><li>Sinappiset silakkarullat (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Possupihvi, bearnaise (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannaria, hilloa ja kermavaahtoa (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Paahdettua porsaan kasslerpihvi hoisinkastikkeessa(M.G.)</li><li>Aurajuusto broileria ( L.G.)</li><li>Häränlihaa ja sipuli(M.G.)</li><li>Hernekeitto (M.G.)</li><li>Pannukakku (L.) ja hillolla ja kermavaahdolla(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b12b9cef42ec5631968b965_vko%2050%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Lounas ke 9.12.2026",
+   "html": "<p><strong>Lounaslista keskiviikko 9.12.2026</strong> · viikko 50</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Savuporo-sulatejuustokeittoa L,G</li><li>Kermaista lihapullaspaghettia, parmesaania ja rucolaa L</li><li>Paneroitua puna-ahventa &amp; kananmuna-tartarkastiketta L</li><li>Riistakäristystä ja puolukkasylttyä L,G</li><li>Kermaista perunamuusia L,G</li><li>Hunaja-timjamipaahdettuja säräjuureksia M,G</li><li>Toscapiirakkaa L (sis.manteli)</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Tacobuffet, mausteista jauhelihaa, sweet chili-kanaa, mausteista soijaa, creme fraichea, guacamolea yms. (L, G)</li><li>Linssikeittoa (V, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Mureat possunpihvit, kouruperunat, bearnaisekastike (L,G)</li><li>Broileria tikka masala, basmatiriisi (L,G)</li><li>Maisemakahvilan raparperipiirakkaa (L) Glut jälkiruoka keittiöstä</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Suppilovahverokeittoa (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Possupihvejä (l, g), broilerileikkeitä (l, g keit.)</li><li>Kermaperunat (l, g), pippurikastike (l, g)</li><li>Makkaraperunat (l, g), uunijuurekset (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Sipulipihvi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Suklaamousse</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Mehevä porsaan ulkofileet uunissa rosepippurikermakastike (L.G.)</li><li>Igorin broileria(L.G.)</li><li>Häränlihaa kungpo (M.G.)</li><li>Kermainen lohikeitto( L.G. )</li><li>Mansikkakiisseli (M.G.) ja kermavaahto(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b12b9cef42ec5631968b965_vko%2050%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+  },
+  {
+   "date": "2026-12-08",
+   "title": "Lounas ti 8.12.2026",
+   "html": "<p><strong>Lounaslista tiistai 8.12.2026</strong> · viikko 50</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Kermaista savulohikeittoa ja tilliöljyä L,G</li><li>Kaalilaatikkoa ja sokeroitua puolukkaa L,G</li><li>Grillipihvejä ja grillivoita L,G</li><li>Paahdettua kananrintaa ja bearnaisekastiketta L,G</li><li>Yrttisuolassa paahdettua perunaa M,G</li><li>Kukkakaaliwingssejä ja sour cream onion-dippiä L,G</li><li>Marjarahkaa ja paahdettua valkosuklaata L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Gratinoitua uunimakkaraa ja perunamuusia (L, G)</li><li>Kanakiusausta (L, G)</li><li>Aurajuusto punajuuria (L, G)</li><li>Porkkana-inkiväärikeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Talon cheddar-jauhelihapihvit (L) paahdetut perunat(L,G) Glut pihvit keittiöstä</li><li>Paistetut muikut (L)valkosipulimajoneesi, perunamuusi (L,G)</li><li>Vaniljakiisseli, hillo (L,G)</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Kermaista lohikeittoa (l, g), saaristolaisleipää, ja runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Feta- lihapyörykät kastikkeessa (l, g)</li><li>Broilerikiusaus (l, g)</li><li>Pariloitua maksaa ja puolukkaa (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Lehtipihvi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Ananasrahkaa (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Naudanliha stroganoff (L.G.)</li><li>Kanafileetä paholaisenkastikkeessa(L.G.)</li><li>Peking possua (M.G.)</li><li>Raparperipiirakka(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b12b9cef42ec5631968b965_vko%2050%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+  },
+  {
+   "date": "2026-12-07",
+   "title": "Lounas ma 7.12.2026",
+   "html": "<p><strong>Lounaslista maanantai 7.12.2026</strong> · viikko 50</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Juures-koskenlaskijakeittoa L,G</li><li>Kermaista aurinkotomaatti-kanapastaa, parmesaania ja rucolaa L</li><li>Uunimakkaraa, cheddarkastiketta ja tomaatti-sipulisalsaa L,G</li><li>Yrtti-valkosipulimarinoituja kanan paistileikkeitä ja ranch-dippiä L,G</li><li>Juures-perunamuusia L,G</li><li>Paahdettua porkkanaa ja chili-hunajaa M,G</li><li>Jälkiruokalajitelma L,(G)</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Lihamureketta, dijon-kermakastiketta ja perunaa (L, G)</li><li>Paneroituja kalaleikkeitä ja remouladea (L)</li><li>Falafelpihvejä (V, G)</li><li>Maa-artisokkakeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Uunimakkara juustolla ja kasviksilla (L,G)</li><li>Jauhelihakastike (L) perunamuusi (L,G)</li><li>Hedelmärahka (L,G)</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Päivä keitto 11,50€</strong><ul><li>Jauhelihakeittoa (l, g),, runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Mureaa possun uunilihaa (l, g)</li><li>Uunimakkaraa (l, g)</li><li>Fish &amp; chips (l)</li></ul></li><li><strong>Päivän leike 15,90€</strong><ul><li>Possupihvi, maustevoi (l)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannacotta (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Olutpossupata(L.G.)</li><li>Puna-ahvenfileet smetanakastikkeessa(L.G.)</li><li>Broileria pestokastikkeessa(L.G.)</li><li>Ananasrahka(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b12b9cef42ec5631968b965_vko%2050%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+  },
   {
    "date": "2026-12-04",
    "title": "Lounas pe 4.12.2026",
@@ -379,31 +423,6 @@
    "date": "2026-11-30",
    "title": "Lounas ma 30.11.2026",
    "html": "<p><strong>Lounaslista maanantai 30.11.2026</strong> · viikko 49</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Paahdettua juures–Koskenlaskijakeittoa L,G</li><li>Spaghetti bolognesea, parmesaania ja rucolaa L</li><li>Tandoori-marinoituja kanan reisipaloja ja tsatsikia L,G</li><li>Bellmanin pyttipannua ja Kolmosen ketsuppia L,G</li><li>Friteerattuja bataattilohkoja ja lime-aiolia M,G</li><li>Teriyaki-paahdettuja herkkusieniä ja seesamia M,G,V</li><li>Jälkiruokalajitelma L</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on tauolla koko viikon (30.11.–4.12.)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Paneroitua broileria, sweet chili majoneesi, ranskalaiset (L,G)</li><li>Nakkistroganoff, perunamuusi (L,G)</li><li>Dominorahka (L) Glut jälkiruoka keittiöstä</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Päivä keitto 11,50€</strong><ul><li>Metsäsienikeittoa (l, g), runsas salaattipöytä</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Possun uunipaistia kastikkeessa (l, g)</li><li>Olivian kanaa (l, g)</li><li>Janssonin kiusaus (l, g)</li></ul></li><li><strong>Päivän leike 15,90€</strong><ul><li>Lehtipihvi possusta (l)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Hedelmäsalaatti (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Pippuripossu (L.G.)</li><li>Paistetut muikut(L.)&amp;tilli-kermaviilikastike(L.G.)</li><li>Kanaa tikka-masala(L.G.)</li><li>Puolukkarahka (L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b097c351b23c1f96a1782fa_vko%2049%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
-  },
-  {
-   "date": "2026-11-27",
-   "title": "Lounas pe 27.11.2026",
-   "html": "<p><strong>Lounaslista perjantai 27.11.2026</strong> · viikko 48</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>3.Linja Burger Friday</li><li>Paahdettua tomaatti-tuorejuustokeittoa L,G</li><li>Naudan burger &amp; cheddar L,G</li><li>BBQ pulled pork M,G</li><li>Koskenlaskijalla gratinoitua herkkusientä L,G</li><li>Briossisämpylöitä – gluteeniton sämpylä keittiöstä</li><li>Rapeita ranskalaisia ja chilimajoneesia M,G Sipulirenkaita L</li><li>Talon burgerkastiketta, BBQ-kastiketta, tomaattia, maustekurkkua, punasipulia</li><li>Valkosuklaapannacottaa ja mango-passionmelbaa L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Kebablihaa tomaattikastikkeessa, aiolia ja riisiä (L, G)</li><li>Ssamjang-kanaa (M)</li><li>Soijasuikaleita tomaattikastikkeessa (V, G)</li><li>Kukkakaalikeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Paneroitu porsaanleike (L) ranskalaiset, jalapenokastike (L,G) Gluteeniton leike keittiöstä</li><li>Paneroitu kana (L,G)</li><li>Mango-limemousse (L,G)</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Katkarapukeitto (l, g), runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Wieninleike (l, g keit.), valkosipuliperunat (l, g)</li><li>Wingsejä, auradippi (l, g), hampurilaisia (l, g keit.)</li><li>Hodareita (l), sipulirenkaat (l), ranskalaisia (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Pippuripihvi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Hätävara (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Uunilohi ja tilli-kermaviilikastike(L.G.)</li><li>BBQ-broileria ( L.G.)</li><li>Kungpo possua (M.G.)</li><li>Appelsiinijuustokakku (L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b00449c5daad9e5c20ed1f1_vko%2048%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
-  },
-  {
-   "date": "2026-11-26",
-   "title": "Lounas to 26.11.2026",
-   "html": "<p><strong>Lounaslista torstai 26.11.2026</strong> · viikko 48</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Samettista metsäsienikeittoa L,G</li><li>Teriyaki-ribsejä ja paahdettua seesamia M,G</li><li>Crispy chicken &amp; gochujang-majoneesia L</li><li>Jättirapu-nuudeliwokkia, soijaa ja kookosta M</li><li>Grillimaustettuja jättilohkoperunoita M,G,V</li><li>Pannukakkua, vadelmahilloa ja kermavaahtoa L</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Kalkkuna cordon bleu, ranch-kastiketta ja perunaa (L)</li><li>Paistettua kampelaa, ruskistettua voita ja kaprista (L, G)</li><li>Pinaatti-ricottaravioleja</li><li>Kana-linssikeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ylikypsää possunkylkeä, punaviinikastike, yrttiperunat (L,G)</li><li>Tortillavuoka (L)</li><li>Hernekeitto (M,G)</li><li>Pannukakku(L) hillo, kermavaahto (L,G) Gluteeniton jälkiruoka keittiöstä</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Hernekeittoa (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Pariloitua lohta, katkarapu- remoulade (l, g)</li><li>Jauhelihakastiketta (l, g)</li><li>Kukkakaaligratiini (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Possunpihvi, maustevoi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannaria, hilloa ja kermavaahtoa (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Mehevä porsaanlihaa ulkofileet uunissa hunaja-sinappikastikkeessa(L.G.)</li><li>Italialainen broileria(L.G.)</li><li>Häränlihaa chilikastike ( M.G.)</li><li>Hernekeitto (M.G.)</li><li>Pannukakku (L.) ja hillolla ja kermavaahdolla(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b00449c5daad9e5c20ed1f1_vko%2048%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
-  },
-  {
-   "date": "2026-11-25",
-   "title": "Lounas ke 25.11.2026",
-   "html": "<p><strong>Lounaslista keskiviikko 25.11.2026</strong> · viikko 48</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Kermaista lohikeittoa ja tilliöljyä L,G</li><li>Kermaista herkkusieni-spaghettia ja parmesaania L</li><li>Pitkään haudutettua härkää ja koskenlaskija-mustapippurikastiketta L,G</li><li>Ruispaneroituja muikkuja ja tillikermaviiliä L</li><li>Piparjuuri-voisulalla maustettua perunamuusia L,G</li><li>Paahdettua parsakaalia ja sitruunaa M,G</li><li>Suklaakakkua, suolakinuskia ja vadelmaa L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Pestobroileria, sitrus-kermaviilikastiketta &amp; basmatiriisiä (L, G)</li><li>Lohipastaa (L)</li><li>Paahdettua bataattia ja mozzarellaa (L, G)</li><li>Purjo-perunasosekeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Talon sipuli-jauhelihapihvit(L) kermakastike, paahdetut perunat (L,G) Gluteenittomat pihvit keittiöstä</li><li>Kana-pastavuoka (L)</li><li>Omenapiirakkaa, vaniljavaahto (L) Gluteeniton jälkiruoka keittiöstä</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Kasvissosekeittoa (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Possupihvejä (l, g), broilerileikkeitä (l, g keit.)</li><li>Kermaperunat (l, g), pippurikastike (l, g)</li><li>Makkaraperunat (l, g), uunijuurekset (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Aurahärkää (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Mansikkakiisseli ja vaniljakerma (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Ylikypsä kassler pihvit kerma-konjakkikastike(L.G.)</li><li>Maksapihvit kermakastikkeessa ja puolukkahillo (L.G.)</li><li>Mustapippuri kanaa (M.G.)</li><li>Kermainen lohikeitto( L.G. )</li><li>Marjakiisseli(M.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b00449c5daad9e5c20ed1f1_vko%2048%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
-  },
-  {
-   "date": "2026-11-24",
-   "title": "Lounas ti 24.11.2026",
-   "html": "<p><strong>Lounaslista tiistai 24.11.2026</strong> · viikko 48</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Paahdettua tomaatti-valkosipulikeittoa L,G</li><li>Uuni-fetapastaa ja basilikaa L</li><li>Paistettuja porsaan lehtipihvejä ja Nduja-maustevoita L</li><li>Yuzu-teriyaki-kanavartaita ja wasabi-jogurttia L,G</li><li>Paahdettuja valkosipuliperunoita M,G</li><li>Balsamico-tomaatteja, fetaa ja pinaattia L,G</li><li>Lakritsirahkaa ja vadelmaa L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Porsaanleikkeitä, paprikamajoneesia ja paahdettua chili-perunaa (L, G)</li><li>Kana-nuudeliwokkia (L, G)</li><li>Täytettyjä paprikoita (L, G)</li><li>Porkkana-kookoskeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Mureaa possun pihviä, pippurikastike, perunamuusi (L,G)</li><li>Juustoinen uunikala, keitetyt perunat (L)</li><li>Marjakiisseli, kermavaahto (L,G)</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Kermaista lohikeittoa (l, g), saaristolaisleipää, ja runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Lihapyörykät kastikkeessa (l, g)</li><li>Pyttipannu, paist. munat (l, g)</li><li>Pariloitua maksaa ja puolukkaa (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Grillipihvi, maustevoi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Hedelmärahka (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Mureaa naudanpaistia burgundin tapaan(L.G.)</li><li>Kanatäytteiset enchiladat(L.)</li><li>Possua hapanimeläkastike ( M.G.)</li><li>Omena-Kaurapaistos ja Vaniljakastike (L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b00449c5daad9e5c20ed1f1_vko%2048%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
-  },
-  {
-   "date": "2026-11-23",
-   "title": "Lounas ma 23.11.2026",
-   "html": "<p><strong>Lounaslista maanantai 23.11.2026</strong> · viikko 48</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Purjo-perunakeittoa ja ruohosipuliöljyä L,G</li><li>Kermaista savulohipastaa ja marinoitua fenkolia L</li><li>Lihapulla-makkarapannua ja kurkkumajoneesia L,G</li><li>Paahdettua kanan sisäfilettä ja bearnaisekastiketta L,G</li><li>Karamellisoitua porsaankylkeä ja paahdettua seesamia M,G</li><li>Curry-paahdettua kukkakaalia ja cashewpähkinää M,G,V (sis,pähkinä)</li><li>Jälkiruokalajitelma L</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Pannupihvejä, haudutettua sipulia ja perunamuusia (L, G)</li><li>Kermaista salamipastaa (L)</li><li>Punajuuri-halloumipihvejä (VL, G)</li><li>Maa-artisokkakeittoa (L, G)</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Koskenlaskijan uunimakkara, paistetut perunat (L,G)</li><li>Pestokanaa, keitetty riisi (L,G)</li><li>Mangorahka (L,G)</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Päivä keitto 11,50€</strong><ul><li>Tomaattista jauhelihakeittoa (l, g), runsas salaattipöytä</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Possun palapaistia (l, g)</li><li>Broileria aurajuustokastikkeessa (l, g)</li><li>Kaalikääryleitä ja puolukkaa (l, g)</li></ul></li><li><strong>Päivän leike 15,90€</strong><ul><li>Possunleike bearnaise (l)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannacotta (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Karamellipossua(L.G.)</li><li>Talon kalaleike (L.) ja Tartar kastike(L.G.)</li><li>Broileria hunaja-sinappikastikkeessa(L.G.)</li><li>Kaakao-banaanirahka(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b00449c5daad9e5c20ed1f1_vko%2048%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
   }
  ]
 }
