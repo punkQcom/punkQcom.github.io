@@ -37,7 +37,7 @@ SITE_URL = "https://punkq.com/products/lunch/"
 FEED_DAYS = 10
 # Bumped whenever the page or feed markup changes: a week already fetched is otherwise never
 # rewritten (nothing new to find), so the old markup would linger until the next week.
-FORMAT = 6
+FORMAT = 7
 WEEKDAYS = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"]
 SHORT = ["ma", "ti", "ke", "to", "pe", "la", "su"]
 
@@ -420,8 +420,12 @@ def page_html(days, updated, results_by_day, images):
              + "\n" + "\n".join(day_sections(days, results_by_day, active))
              # the week picture is not per day, so it sits below the tabs rather than in them
              + "\n" + "\n".join(week_cards(days, images)))
-    title = f"Lounas {SHORT[active.weekday()]} {active.day}.{active.month}."
-    day = active
+    # the whole week, not the open tab: the page is built ahead of time and the viewer's
+    # clock (or a click) picks the tab, so a day in the headline goes stale on screen
+    first, last = days[0], days[-1]
+    span = (f"{first.day}.–{last.day}.{last.month}." if first.month == last.month
+            else f"{first.day}.{first.month}.–{last.day}.{last.month}.")
+    title = f"Lounas viikko {first.isocalendar().week}"
     return f"""<!DOCTYPE html>
 <html lang="fi">
 <head>
@@ -468,7 +472,7 @@ def page_html(days, updated, results_by_day, images):
         <div class="legal-header">
             <a class="back-link" href="/products/">← Products</a>
             <h1>{title}</h1>
-            <p>Viikko {day.isocalendar().week} · Päivitetty {updated} · <a href="feed.xml" style="color:var(--glow)">RSS</a></p>
+            <p>{span} · Päivitetty {updated} · <a href="feed.xml" style="color:var(--glow)">RSS</a></p>
         </div>
 {cards}
     </main>
