@@ -48,7 +48,11 @@ RESTAURANTS = [
      "url": "https://kolmaslinja.fi/lounas-turku/", "kind": "text",
      "week_check": True, "stops": ["Lihojen alkuperämaat"]},
     {"key": "gatorade", "name": "Gatorade Center (TPS-lounas)", "hours": "11.00–14.00",
-     "url": "https://gatoradecenter.fi/fi/lounas", "kind": "text", "stops": ["Hinnat"]},
+     "url": "https://gatoradecenter.fi/fi/lounas", "kind": "text", "stops": ["Hinnat"],
+     # Friday has no next weekday to end it: the page's own <h3> intro ("TPS-lounas palvelee
+     # jälleen…") and its paragraph followed the dishes until "Hinnat" (seen 10.12.2026).
+     # Day headings there are <strong>, so the first <h1>–<h6> after them is not menu.
+     "stop_at_heading": True},
     {"key": "varikko", "name": "Lounasravinteli Varikko", "hours": "10.30–14.00",
      "url": "https://www.lounasverkko.fi/lounasravintelivarikko", "kind": "text",
      "stops": ["Pidätämme"]},
@@ -101,32 +105,47 @@ class TextLines(HTMLParser):
     BLOCK = {"p", "div", "br", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "td", "th",
              "section", "article", "ul", "ol", "table", "span"}
     SKIP = {"script", "style", "noscript", "svg"}
+    HEAD = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
     def __init__(self):
         super().__init__()
         self.parts, self.skip = [], 0
+        # text of every <h1>\u2013<h6>, so a menu can be ended at the page's next real heading
+        self.heads, self.head = [], None
 
     def handle_starttag(self, tag, attrs):
         self.skip += tag in self.SKIP
+        if tag in self.HEAD:
+            self.head = []
         if tag in self.BLOCK:
             self.parts.append("\n")
 
     def handle_endtag(self, tag):
         if tag in self.SKIP:
             self.skip = max(0, self.skip - 1)
+        if tag in self.HEAD and self.head is not None:
+            self.heads.append(clean("".join(self.head)))
+            self.head = None
         if tag in self.BLOCK:
             self.parts.append("\n")
 
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
+            if self.head is not None:
+                self.head.append(data)
+
+
+def clean(text):
+    return re.sub(r"\s+", " ", re.sub("[\u200b\u200d]", "", text)).strip()
 
 
 def page_lines(page):
+    """The page's text lines, and the set of those that are <h1>\u2013<h6> headings."""
     parser = TextLines()
     parser.feed(page)
-    lines = (re.sub(r"\s+", " ", re.sub("[\u200b\u200d]", "", l)).strip() for l in "".join(parser.parts).split("\n"))
-    return [l for l in lines if l]
+    lines = (clean(l) for l in "".join(parser.parts).split("\n"))
+    return [l for l in lines if l], {h for h in parser.heads if h}
 
 
 # colon only: "16.10." is a date, "18:30" is a kick-off time
@@ -210,7 +229,7 @@ def heading_for(heads, day, r):
 
 def today_text(page, day, r):
     """Lines between today's weekday heading and the next weekday heading (or a stop marker)."""
-    lines = page_lines(page)
+    lines, page_heads = page_lines(page)
     if r.get("week_check"):
         weeks = [int(m.group(1)) for l in lines if (m := re.match(r"vko\s*(\d+)$", l, re.I))]
         if day.isocalendar().week not in weeks:
@@ -230,6 +249,8 @@ def today_text(page, day, r):
     for nxt in lines[i + 1:]:
         low = nxt.lower()
         if any(low.startswith(w) for w in WEEKDAYS) or any(nxt.startswith(s) for s in r.get("stops", [])):
+            break
+        if r.get("stop_at_heading") and nxt in page_heads:
             break
         found.append(nxt.lstrip("•· ").strip())
     return structure([l for l in found if l], r.get("notes", [])) or None
