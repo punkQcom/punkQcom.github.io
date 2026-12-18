@@ -37,7 +37,7 @@ SITE_URL = "https://punkq.com/products/lunch/"
 FEED_DAYS = 10
 # Bumped whenever the page or feed markup changes: a week already fetched is otherwise never
 # rewritten (nothing new to find), so the old markup would linger until the next week.
-FORMAT = 7
+FORMAT = 8
 WEEKDAYS = ["maanantai", "tiistai", "keskiviikko", "torstai", "perjantai", "lauantai", "sunnuntai"]
 SHORT = ["ma", "ti", "ke", "to", "pe", "la", "su"]
 
@@ -86,7 +86,13 @@ def week_days(day):
 
 
 def has_lists(results):
-    return any(r.get("lines") for r in results.values())
+    """True if some restaurant has an actual menu that day.
+
+    A hand-written closure note ({"lines": [...], "closed": true}) is shown on the card but
+    is not a menu: a day holding nothing else must stay out of the feed and keep its tab
+    marked empty, or a holiday would be mailed as a "menu" of one "Ei lounasta" line.
+    """
+    return any(r.get("lines") and not r.get("closed") for r in results.values())
 
 
 def fetch(url):
@@ -372,10 +378,12 @@ def menus_html(day, results, images):
     return "\n".join(parts)
 
 
-def card(r, body, extra="", cls=""):
+def card(r, body, extra="", cls="", closed=False):
+    # no opening hours above a closure note: "Lounas 11.00–14.00 / Ei lounasta" contradicts itself
+    hours = "" if closed else f"""
+                <p class="lunch-hours">Lounas {r["hours"]}{extra}</p>"""
     return f"""            <section class="legal-section lunch-card{cls}">
-                <h3><a href="{html.escape(r["url"])}">{html.escape(r["name"])}</a></h3>
-                <p class="lunch-hours">Lounas {r["hours"]}{extra}</p>
+                <h3><a href="{html.escape(r["url"])}">{html.escape(r["name"])}</a></h3>{hours}
                 {body}
             </section>"""
 
@@ -422,7 +430,8 @@ def day_sections(days, results_by_day, active):
         cards = []
         for r in DAILY:
             res = results.get(r["key"], {})
-            cards.append(card(r, lines_html(res["lines"]) if res.get("lines") else missing_note(r)))
+            cards.append(card(r, lines_html(res["lines"]) if res.get("lines") else missing_note(r),
+                              closed=bool(res.get("closed"))))
         # id = the date: a feed item links to .../lunch/#2026-10-19 and opens on that day
         out.append(f"""        <section class="lunch-day" id="{d.isoformat()}" data-date="{d.isoformat()}"{"" if d == active else " hidden"}>
             <h2 class="lunch-day-title">{WEEKDAYS[d.weekday()].capitalize()} {d.day}.{d.month}.</h2>

@@ -84,6 +84,18 @@ and in the feed. No edit to `index.html` was needed, and one would have been
 pointless: on 27.11. the page still renders week 48. If the break is
 extended, add the same line for the following week's dates.
 
+**Closure notes carry `"closed": true` (18.12.2026).** A hand-written "Ei
+lounasta" entry is `{"lines": ["Ei lounasta – …"], "closed": true}`. The
+flag keeps the note on the card but stops it counting as a menu: without it
+`has_lists()` took the note for one, so the Christmas break (21.12.2026–
+6.1.2027, 13 weekdays pre-filled on 14.12.) put near-empty items in the feed
+— a holiday would have been mailed as a "menu" — and no tab was marked
+empty. The card also drops its "Lounas 11.00–14.00" line when closed.
+`found()` still treats the entry as fetched, so it is never re-scraped: if
+the restaurant opens on a pre-filled day, delete that day's `gatorade`
+entry by hand. Week 51's "Joululounas" note is *not* closed — lunch is
+served, there is just no daily list.
+
 **The week ahead:** as of Mon 23.11. 09:30 nothing of week 49 is published —
 a run then reached all six sites and found none of it, Hansasali included.
 The Sunday evening run should collect the five text restaurants; Gatorade
