@@ -1,6 +1,6 @@
 # Lunch feed: notes & open items
 
-## Where things stand (23.11.2026)
+## Where things stand (23.11.2026, updated 18.12.2026)
 
 A status block, so the next person does not have to reconstruct it from the
 sections below. Everything here is covered in detail further down.
@@ -23,7 +23,9 @@ middleman services, no rotating IPs. Gatorade therefore has to be filled by
 hand each week: `npm run lunch:publish` or the VS Code task `lunch: fetch all
 and publish` where node exists, otherwise the `uv run … fetch.py` command
 ("Which machine has what"). Declined 14.11.: a scheduled job on the user's
-own machine. Stays manual.
+own machine. **Reopened as an idea 18.12.** — the always-on work machine
+could do the Gatorade fetch on a schedule; see *Open items*. Not built, so
+it stays manual until that is decided.
 
 **Power Automate:** the flow `LounasDaily2` is **on** (re-enabled
 14.11.2026, after being off since 13.11.). While it is off nothing goes to
@@ -72,6 +74,20 @@ page that day but not in that day's message.
   `lunch.json` alone is never rendered, so all three files have to be
   edited — or the run given a reason to write.
 
+**Done 10.–18.12.2026:**
+
+- Gatorade's Friday card carried three lines that were not food (10.12.):
+  the page's own intro heading and paragraph. Friday has no next weekday to
+  end it. Gatorade's menu now also ends at the first `<h1>`–`<h6>` — see
+  *Parser gotchas*. Week 50 Friday refetched and pushed.
+- Week 51 (14.–18.12.): Gatorade published no daily list, only a Christmas
+  note. Each day hand-filled with one "Joululounas – …" line.
+- Christmas break 21.12.2026–6.1.2027: all 13 weekdays pre-filled as "Ei
+  lounasta – TPS-lounas on joulutauolla …", weeks ahead. Saved future days
+  are kept and never re-fetched, so no hand runs are needed over the break.
+- Closure notes got a `"closed": true` flag after a code review (18.12.) —
+  see the paragraph below.
+
 **Week 49: Gatorade is closed all week (known 27.11.2026).** The TPS-lounas
 is on break Mon 30.11.–Fri 4.12., so there is nothing to scrape and nothing
 to fill by hand. Instead of leaving five "Päivän listaa ei löytynyt" cards,
@@ -96,12 +112,14 @@ the restaurant opens on a pre-filled day, delete that day's `gatorade`
 entry by hand. Week 51's "Joululounas" note is *not* closed — lunch is
 served, there is just no daily list.
 
-**The week ahead:** as of Mon 23.11. 09:30 nothing of week 49 is published —
-a run then reached all six sites and found none of it, Hansasali included.
-The Sunday evening run should collect the five text restaurants; Gatorade
-needs a hand run after it appears (Friday evening to Sunday ~21:45, measured
-below), and the Hansasali picture should now come in by itself whichever way
-round the chef names the file.
+**The weeks ahead (written 18.12.2026):** Gatorade is pre-filled as closed
+through Wed 6.1.2027, so nothing needs doing for it until then. It should
+serve again from **Thu 7.1.** — 7. and 8.1. are the first days that need a
+hand run, once the list appears on the page. If the restaurant reopens
+earlier or later than its page said, edit the `gatorade` entries by hand
+(see the closure-note paragraph above). The other four text restaurants and
+the Hansasali picture come in by themselves as before; expect empty days
+around the holidays.
 
 ## The original problem (now worked around)
 `lunch.yml`'s `schedule:` cron is unreliable — GitHub delays or drops most
@@ -561,6 +579,17 @@ Nothing on the GitHub side changes — the feed carries every day either way.
   `-p-<digits>` suffix, because the chef reordered the filename and the strict
   form stopped seeing the picture at all. Keep the `-p-` exclusion whatever
   else is relaxed — see *Hansasali weekly picture*.
+- **Gatorade's Friday ran on into the page's intro text** (seen 10.12.2026).
+  A day's menu ends at the next weekday heading or a `stops` marker; Friday
+  has no next weekday, so the `<h3>` "TPS-lounas palvelee jälleen arkisin…"
+  and its two paragraphs were read as dishes until "Hinnat". Gatorade now
+  has `"stop_at_heading": True`: its day headings are `<strong>`, so the
+  first real `<h1>`–`<h6>` after them is not menu. Opt-in per restaurant on
+  purpose — the others were not checked for dishes inside heading tags.
+- **A closure note is not a menu.** Entries flagged `"closed": true` render
+  on the card but are ignored by `has_lists()`, so they neither create a feed
+  item nor un-mark an empty tab. `found()` still counts them, which is what
+  stops them being re-scraped.
 - A day is only considered found if it has lists; empty days are kept off the
   page and out of the feed rather than published blank.
 - **A chef mistypes the date and a whole day is lost.** Varikko's week 46 list
@@ -617,6 +646,22 @@ wall-clock time belongs in the flow, never in `lunch.yml`.
   It would have fixed the Hansasali 26.10. case, but **not** Gatorade 10.11.,
   which was a 403 block, not timing. **Not built — decide first**, since it
   means a PAT living outside the repo.
+- **Let the always-on work machine fetch Gatorade on a schedule (idea,
+  18.12.2026, not built — decide first).** gatoradecenter.fi still 403s
+  GitHub's runners but answers the work machine, which is always on. A
+  Windows Task Scheduler job there could run the existing command with
+  `--only gatorade`, then commit and push `products/lunch` — a few times
+  between Friday evening and Sunday evening, which is when the next week's
+  list appears (*When does Gatorade publish?*). This reverses the 14.11.
+  decision to keep it manual, so it is the user's call. To settle before
+  building: (a) git push must work unattended, i.e. stored credentials
+  usable when nobody is logged in; (b) whether scheduled pushes from a
+  company device to a personal repo are acceptable at work; (c) the task
+  must survive reboots and Windows updates ("run whether user is logged on
+  or not"); (d) the machine has no node, so `publish.mjs` cannot be used —
+  the job needs the `uv run …` command plus plain git, and a pull first so
+  it never pushes over the scheduled runs' commits. It is not a way around
+  the block: same site, same ordinary connection the hand runs already use.
 - Power Automate as a *trigger* for GitHub still needs the premium HTTP
   action, so that remains ruled out. **But the delivery side turned out not
   to need it** (22.10.2026): the **RSS connector is standard**, so a scheduled
