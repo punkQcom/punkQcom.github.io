@@ -586,6 +586,13 @@ Nothing on the GitHub side changes — the feed carries every day either way.
   has `"stop_at_heading": True`: its day headings are `<strong>`, so the
   first real `<h1>`–`<h6>` after them is not menu. Opt-in per restaurant on
   purpose — the others were not checked for dishes inside heading tags.
+- **Varikko's last day ran on to the end of the page** (seen 21.12.2026).
+  Its "Pidätämme…" stop line was missing the week before the Christmas
+  break, so Tuesday 22.12. would have carried the holiday greeting, address
+  and footer. Varikko's `stops` now include the greeting lines and it has
+  `stop_at_heading` too ("Osoite" is a heading). Caught before the
+  scheduled run published it. Varikko 23.12.2026–6.1.2027 is hand-filled as
+  closed, like Gatorade; it serves again Thu 7.1.
 - **A closure note is not a menu.** Entries flagged `"closed": true` render
   on the card but are ignored by `has_lists()`, so they neither create a feed
   item nor un-mark an empty tab. `found()` still counts them, which is what

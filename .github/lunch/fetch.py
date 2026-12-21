@@ -55,7 +55,11 @@ RESTAURANTS = [
      "stop_at_heading": True},
     {"key": "varikko", "name": "Lounasravinteli Varikko", "hours": "10.30–14.00",
      "url": "https://www.lounasverkko.fi/lounasravintelivarikko", "kind": "text",
-     "stops": ["Pidätämme"]},
+     # "Pidätämme…" normally closes the list. Before the Christmas break (seen 21.12.2026)
+     # it was gone, and the last day ran on through the holiday greeting, address and
+     # footer. The greeting lines are stops too, and "Osoite" below them is an <h*>.
+     "stops": ["Pidätämme", "Lounasravinteli Varikon", "Joten toivotamme", "Tervetuloa"],
+     "stop_at_heading": True},
     {"key": "herkku", "name": "Teboil Herkku", "hours": "10.00–16.00",
      "url": "https://www.tbherkku.fi/ravintola/", "kind": "text", "notes": ["Kaikkiin"]},
     {"key": "siskot", "name": "Ravintola Siskot", "hours": "10.30–15.00",
