@@ -7,7 +7,7 @@
   <atom:link href="https://punkq.com/products/lunch/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Päivän lounaslistat lähiravintoloista</description>
   <language>fi</language>
-  <lastBuildDate>Sun, 27 Dec 2026 21:50:03 +0200</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 15:04:22 +0200</lastBuildDate>
   <item>
     <title>Lounas pe 8.1.2027</title>
     <link>https://punkq.com/products/lunch/#2027-01-08</link>
@@ -110,7 +110,7 @@
     <pubDate>Fri, 01 Jan 2027 06:00:00 +0200</pubDate>
     <description><![CDATA[<p><strong>Lounaslista perjantai 1.1.2027</strong> · viikko 53</p>
 <h3><a href="https://kolmaslinja.fi/lounas-turku/">3. Linja</a></h3>
-<p>Ei löytynyt vielä. <a href="https://kolmaslinja.fi/lounas-turku/">Katso ravintolan sivu</a></p>
+<ul><li>Hyvää uutta vuotta!</li><li>Ei lounasta.</li></ul>
 <h3><a href="https://gatoradecenter.fi/fi/lounas">Gatorade Center (TPS-lounas)</a></h3>
 <ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>
 <h3><a href="https://www.lounasverkko.fi/lounasravintelivarikko">Lounasravinteli Varikko</a></h3>
@@ -129,7 +129,7 @@
     <pubDate>Thu, 31 Dec 2026 06:00:00 +0200</pubDate>
     <description><![CDATA[<p><strong>Lounaslista torstai 31.12.2026</strong> · viikko 53</p>
 <h3><a href="https://kolmaslinja.fi/lounas-turku/">3. Linja</a></h3>
-<p>Ei löytynyt vielä. <a href="https://kolmaslinja.fi/lounas-turku/">Katso ravintolan sivu</a></p>
+<ul><li>Hernekeittoa M,G</li><li>Makkaraperunat kaikilla mausteilla L,G</li><li>Ylikypsää härän briskettiä ja punaviinikastiketta L,G</li><li>Piri piri-marinoituja kanan reisipaloja ja ranch-kastiketta L,G</li><li>Valkosipuli-kermaperunoita L,G</li><li>Paahdettua curry-kukkakaalia ja baby pinaattia M,G,V</li><li>Lettuja, lettuhilloa ja kermavaahtoa L</li></ul>
 <h3><a href="https://gatoradecenter.fi/fi/lounas">Gatorade Center (TPS-lounas)</a></h3>
 <ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>
 <h3><a href="https://www.lounasverkko.fi/lounasravintelivarikko">Lounasravinteli Varikko</a></h3>
@@ -148,7 +148,7 @@
     <pubDate>Wed, 30 Dec 2026 06:00:00 +0200</pubDate>
     <description><![CDATA[<p><strong>Lounaslista keskiviikko 30.12.2026</strong> · viikko 53</p>
 <h3><a href="https://kolmaslinja.fi/lounas-turku/">3. Linja</a></h3>
-<p>Ei löytynyt vielä. <a href="https://kolmaslinja.fi/lounas-turku/">Katso ravintolan sivu</a></p>
+<ul><li>Samettista metsäsienikeittoa L,G</li><li>Lasagnea L</li><li>Uunilohta, piparjuuri-sitruunasmetanaa ja tilliä L,G</li><li>Jauhelihapihvejä, tummaa rosmariinikastiketta ja karamellisoitua sipulia L,G</li><li>Kermaista perunamuusia L,G</li><li>Timjami-hunajapaahdettuja säräjuureksia M,G</li><li>Toscapiirakkaa L</li></ul>
 <h3><a href="https://gatoradecenter.fi/fi/lounas">Gatorade Center (TPS-lounas)</a></h3>
 <ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>
 <h3><a href="https://www.lounasverkko.fi/lounasravintelivarikko">Lounasravinteli Varikko</a></h3>
@@ -167,7 +167,7 @@
     <pubDate>Tue, 29 Dec 2026 06:00:00 +0200</pubDate>
     <description><![CDATA[<p><strong>Lounaslista tiistai 29.12.2026</strong> · viikko 53</p>
 <h3><a href="https://kolmaslinja.fi/lounas-turku/">3. Linja</a></h3>
-<p>Ei löytynyt vielä. <a href="https://kolmaslinja.fi/lounas-turku/">Katso ravintolan sivu</a></p>
+<ul><li>Sulatejuusto-juureskeittoa L,G</li><li>Kermaista paprika-fetapastaa ja rucolaöljyä L</li><li>Paistettuja porsaan lehtipihvejä ja Nduja-maustevoita L,G</li><li>Paahdettua kanan sisäfilettä ja bearnaisekastiketta L,G</li><li>Timjamisuolassa paahdettuja perunoita M,G,V</li><li>Paahdettua parsakaalia ja chiliöljyä M,G,V</li><li>Suklaamoussea ja mariannerouhetta L,G</li></ul>
 <h3><a href="https://gatoradecenter.fi/fi/lounas">Gatorade Center (TPS-lounas)</a></h3>
 <ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>
 <h3><a href="https://www.lounasverkko.fi/lounasravintelivarikko">Lounasravinteli Varikko</a></h3>
@@ -186,7 +186,7 @@
     <pubDate>Mon, 28 Dec 2026 06:00:00 +0200</pubDate>
     <description><![CDATA[<p><strong>Lounaslista maanantai 28.12.2026</strong> · viikko 53</p>
 <h3><a href="https://kolmaslinja.fi/lounas-turku/">3. Linja</a></h3>
-<p>Ei löytynyt vielä. <a href="https://kolmaslinja.fi/lounas-turku/">Katso ravintolan sivu</a></p>
+<ul><li>Tomaatti-briejuustokeittoa VL,G</li><li>Lihapullaspaghettia, parmesaania ja rucolaa L</li><li>Teriyaki-kanavartaita ja paahdettua seesamia M,G</li><li>Ylikypsiä porsaan poskia ja pippurikastiketta L,G</li><li>Friteerattuja lohkoperunoita M,G,V</li><li>Paahdettua porkkanaa ja yrttiöljyä M,G,V</li><li>Mansikkarahkaa ja paahdettua valkosuklaata L,G</li></ul>
 <h3><a href="https://gatoradecenter.fi/fi/lounas">Gatorade Center (TPS-lounas)</a></h3>
 <ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>
 <h3><a href="https://www.lounasverkko.fi/lounasravintelivarikko">Lounasravinteli Varikko</a></h3>

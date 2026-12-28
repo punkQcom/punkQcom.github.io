@@ -1,5 +1,5 @@
 {
- "updated": "27.12. klo 21.50",
+ "updated": "28.12. klo 15.04",
  "format": 8,
  "rendered": [
   "2026-12-28",
@@ -20,7 +20,17 @@
     ],
     "closed": true
    },
-   "linja": {},
+   "linja": {
+    "lines": [
+     "Tomaatti-briejuustokeittoa VL,G",
+     "Lihapullaspaghettia, parmesaania ja rucolaa L",
+     "Teriyaki-kanavartaita ja paahdettua seesamia M,G",
+     "Ylikypsiä porsaan poskia ja pippurikastiketta L,G",
+     "Friteerattuja lohkoperunoita M,G,V",
+     "Paahdettua porkkanaa ja yrttiöljyä M,G,V",
+     "Mansikkarahkaa ja paahdettua valkosuklaata L,G"
+    ]
+   },
    "varikko": {
     "lines": [
      "Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027"
@@ -68,7 +78,17 @@
     ],
     "closed": true
    },
-   "linja": {},
+   "linja": {
+    "lines": [
+     "Sulatejuusto-juureskeittoa L,G",
+     "Kermaista paprika-fetapastaa ja rucolaöljyä L",
+     "Paistettuja porsaan lehtipihvejä ja Nduja-maustevoita L,G",
+     "Paahdettua kanan sisäfilettä ja bearnaisekastiketta L,G",
+     "Timjamisuolassa paahdettuja perunoita M,G,V",
+     "Paahdettua parsakaalia ja chiliöljyä M,G,V",
+     "Suklaamoussea ja mariannerouhetta L,G"
+    ]
+   },
    "varikko": {
     "lines": [
      "Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027"
@@ -120,7 +140,17 @@
     ],
     "closed": true
    },
-   "linja": {},
+   "linja": {
+    "lines": [
+     "Samettista metsäsienikeittoa L,G",
+     "Lasagnea L",
+     "Uunilohta, piparjuuri-sitruunasmetanaa ja tilliä L,G",
+     "Jauhelihapihvejä, tummaa rosmariinikastiketta ja karamellisoitua sipulia L,G",
+     "Kermaista perunamuusia L,G",
+     "Timjami-hunajapaahdettuja säräjuureksia M,G",
+     "Toscapiirakkaa L"
+    ]
+   },
    "varikko": {
     "lines": [
      "Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027"
@@ -173,7 +203,17 @@
     ],
     "closed": true
    },
-   "linja": {},
+   "linja": {
+    "lines": [
+     "Hernekeittoa M,G",
+     "Makkaraperunat kaikilla mausteilla L,G",
+     "Ylikypsää härän briskettiä ja punaviinikastiketta L,G",
+     "Piri piri-marinoituja kanan reisipaloja ja ranch-kastiketta L,G",
+     "Valkosipuli-kermaperunoita L,G",
+     "Paahdettua curry-kukkakaalia ja baby pinaattia M,G,V",
+     "Lettuja, lettuhilloa ja kermavaahtoa L"
+    ]
+   },
    "varikko": {
     "lines": [
      "Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027"
@@ -225,7 +265,12 @@
     ],
     "closed": true
    },
-   "linja": {},
+   "linja": {
+    "lines": [
+     "Hyvää uutta vuotta!",
+     "Ei lounasta."
+    ]
+   },
    "varikko": {
     "lines": [
      "Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027"
@@ -383,27 +428,27 @@
   {
    "date": "2027-01-01",
    "title": "Lounas pe 1.1.2027",
-   "html": "<p><strong>Lounaslista perjantai 1.1.2027</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<p>Ei löytynyt vielä. <a href=\"https://kolmaslinja.fi/lounas-turku/\">Katso ravintolan sivu</a></p>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li>Herkku on suljettu</li><li>Herkun väki toivottaa</li><li>Hyvää uutta vuotta 2027</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Suljettu</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+   "html": "<p><strong>Lounaslista perjantai 1.1.2027</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Hyvää uutta vuotta!</li><li>Ei lounasta.</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li>Herkku on suljettu</li><li>Herkun väki toivottaa</li><li>Hyvää uutta vuotta 2027</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Suljettu</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
   },
   {
    "date": "2026-12-31",
    "title": "Lounas to 31.12.2026",
-   "html": "<p><strong>Lounaslista torstai 31.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<p>Ei löytynyt vielä. <a href=\"https://kolmaslinja.fi/lounas-turku/\">Katso ravintolan sivu</a></p>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Hernekeittoa (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Mureaa härkää tillikastikkeessa, risiä (l, g)</li><li>Hampurilaisia (l) wingsejä (l, g), auradippi (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Possupihvi, maustevoi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannaria, hilloa ja kermavaahtoa (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Ylikypsä kassler pihvit pippurikastike(L.G.)</li><li>Paistetut nuudelit kananmuna-katkarapuja (L.)</li><li>Kanaa hotpotkastike (M.G.)</li><li>Hernekeitto (M.G.)</li><li>Pannukakku (L.) ja hillolla ja kermavaahdolla(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+   "html": "<p><strong>Lounaslista torstai 31.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Hernekeittoa M,G</li><li>Makkaraperunat kaikilla mausteilla L,G</li><li>Ylikypsää härän briskettiä ja punaviinikastiketta L,G</li><li>Piri piri-marinoituja kanan reisipaloja ja ranch-kastiketta L,G</li><li>Valkosipuli-kermaperunoita L,G</li><li>Paahdettua curry-kukkakaalia ja baby pinaattia M,G,V</li><li>Lettuja, lettuhilloa ja kermavaahtoa L</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Hernekeittoa (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Mureaa härkää tillikastikkeessa, risiä (l, g)</li><li>Hampurilaisia (l) wingsejä (l, g), auradippi (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Possupihvi, maustevoi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pannaria, hilloa ja kermavaahtoa (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Ylikypsä kassler pihvit pippurikastike(L.G.)</li><li>Paistetut nuudelit kananmuna-katkarapuja (L.)</li><li>Kanaa hotpotkastike (M.G.)</li><li>Hernekeitto (M.G.)</li><li>Pannukakku (L.) ja hillolla ja kermavaahdolla(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
   },
   {
    "date": "2026-12-30",
    "title": "Lounas ke 30.12.2026",
-   "html": "<p><strong>Lounaslista keskiviikko 30.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<p>Ei löytynyt vielä. <a href=\"https://kolmaslinja.fi/lounas-turku/\">Katso ravintolan sivu</a></p>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Tomaatti- tuorejuustokeitto (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Possupihvejä (l, g), broilerileikkeitä (l, g keit.)</li><li>Kermaperunat (l, g), pippurikastike (l, g)</li><li>Makkaraperunat (l, g), uunijuurekset (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Pippuripihvi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pieni makea (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Mehevä porsaanlihaa ulkofileet uunissa hunaja-sinappikastikkeessa(L.G.)</li><li>Salsa broileria (M.G.)</li><li>Peking häränlihaa (M.G.)</li><li>Kermainen lohikeitto( L.G. )</li><li>Ananaskiisseli(M.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+   "html": "<p><strong>Lounaslista keskiviikko 30.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Samettista metsäsienikeittoa L,G</li><li>Lasagnea L</li><li>Uunilohta, piparjuuri-sitruunasmetanaa ja tilliä L,G</li><li>Jauhelihapihvejä, tummaa rosmariinikastiketta ja karamellisoitua sipulia L,G</li><li>Kermaista perunamuusia L,G</li><li>Timjami-hunajapaahdettuja säräjuureksia M,G</li><li>Toscapiirakkaa L</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Tomaatti- tuorejuustokeitto (l, g), runsas salaattibuffet, saaristolaisleipää</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Possupihvejä (l, g), broilerileikkeitä (l, g keit.)</li><li>Kermaperunat (l, g), pippurikastike (l, g)</li><li>Makkaraperunat (l, g), uunijuurekset (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Pippuripihvi (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Pieni makea (l)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Mehevä porsaanlihaa ulkofileet uunissa hunaja-sinappikastikkeessa(L.G.)</li><li>Salsa broileria (M.G.)</li><li>Peking häränlihaa (M.G.)</li><li>Kermainen lohikeitto( L.G. )</li><li>Ananaskiisseli(M.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
   },
   {
    "date": "2026-12-29",
    "title": "Lounas ti 29.12.2026",
-   "html": "<p><strong>Lounaslista tiistai 29.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<p>Ei löytynyt vielä. <a href=\"https://kolmaslinja.fi/lounas-turku/\">Katso ravintolan sivu</a></p>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Kermaista lohikeittoa (l, g), saaristolaisleipää, ja runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Jauhelihapihvit kastikkeessa (l, g)</li><li>Nakkikastike (l, g)</li><li>Pariloitua maksaa ja puolukkaa (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Sipulihärkää (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Mansikkarahkaa (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Härän chuktender ja punaviinikastiketta(L.G.)</li><li>Kanafileet parmesaania(L.G.)</li><li>Nakkikastike ( L.G.)</li><li>Omenapiirakka (L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+   "html": "<p><strong>Lounaslista tiistai 29.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Sulatejuusto-juureskeittoa L,G</li><li>Kermaista paprika-fetapastaa ja rucolaöljyä L</li><li>Paistettuja porsaan lehtipihvejä ja Nduja-maustevoita L,G</li><li>Paahdettua kanan sisäfilettä ja bearnaisekastiketta L,G</li><li>Timjamisuolassa paahdettuja perunoita M,G,V</li><li>Paahdettua parsakaalia ja chiliöljyä M,G,V</li><li>Suklaamoussea ja mariannerouhetta L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Salaattibuffet 9,90€</strong></li><li><strong>Päivä keitto 11,50€</strong><ul><li>Kermaista lohikeittoa (l, g), saaristolaisleipää, ja runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Jauhelihapihvit kastikkeessa (l, g)</li><li>Nakkikastike (l, g)</li><li>Pariloitua maksaa ja puolukkaa (l, g)</li></ul></li><li><strong>Päivän leike 16,90€</strong><ul><li>Sipulihärkää (l, g)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Mansikkarahkaa (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Härän chuktender ja punaviinikastiketta(L.G.)</li><li>Kanafileet parmesaania(L.G.)</li><li>Nakkikastike ( L.G.)</li><li>Omenapiirakka (L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
   },
   {
    "date": "2026-12-28",
    "title": "Lounas ma 28.12.2026",
-   "html": "<p><strong>Lounaslista maanantai 28.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<p>Ei löytynyt vielä. <a href=\"https://kolmaslinja.fi/lounas-turku/\">Katso ravintolan sivu</a></p>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Päivä keitto 11,50€</strong><ul><li>Lihakeittoa (l, g), runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Voissa paistetut rukiiset muikut (l)</li><li>Kaalikääryleitä ja puolukkaa (l, g)</li><li>Peltipizzaa, jauheliha, paprika (l)</li></ul></li><li><strong>Päivän leike 15,90€</strong><ul><li>Possun leike, bearnaise (l)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Trooppinen hedelmäsalaatti (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Possupata (L.G.)</li><li>Puna-ahvenfileet smetanakastikkeessa(L.G.)</li><li>Pippurisuolattua kananpalat ( L.)</li><li>Mangorahka(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
+   "html": "<p><strong>Lounaslista maanantai 28.12.2026</strong> · viikko 53</p>\n<h3><a href=\"https://kolmaslinja.fi/lounas-turku/\">3. Linja</a></h3>\n<ul><li>Tomaatti-briejuustokeittoa VL,G</li><li>Lihapullaspaghettia, parmesaania ja rucolaa L</li><li>Teriyaki-kanavartaita ja paahdettua seesamia M,G</li><li>Ylikypsiä porsaan poskia ja pippurikastiketta L,G</li><li>Friteerattuja lohkoperunoita M,G,V</li><li>Paahdettua porkkanaa ja yrttiöljyä M,G,V</li><li>Mansikkarahkaa ja paahdettua valkosuklaata L,G</li></ul>\n<h3><a href=\"https://gatoradecenter.fi/fi/lounas\">Gatorade Center (TPS-lounas)</a></h3>\n<ul><li>Ei lounasta – TPS-lounas on joulutauolla 21.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.lounasverkko.fi/lounasravintelivarikko\">Lounasravinteli Varikko</a></h3>\n<ul><li>Ei lounasta – Varikko on joulutauolla 23.12.2026–6.1.2027</li></ul>\n<h3><a href=\"https://www.tbherkku.fi/ravintola/\">Teboil Herkku</a></h3>\n<ul><li><strong>Päivä keitto 11,50€</strong><ul><li>Lihakeittoa (l, g), runsas salaattibuffet</li></ul></li><li><strong>Noutopöytä 13,80€</strong><ul><li>Voissa paistetut rukiiset muikut (l)</li><li>Kaalikääryleitä ja puolukkaa (l, g)</li><li>Peltipizzaa, jauheliha, paprika (l)</li></ul></li><li><strong>Päivän leike 15,90€</strong><ul><li>Possun leike, bearnaise (l)</li></ul></li><li>Kaikkiin lounaisiin sisältyy runsas salaattibuffet, ruokajuoma vesi, mehu tai kotikalja sekä kahvi/tee ja jälkiruoka, Trooppinen hedelmäsalaatti (l, g)</li></ul>\n<h3><a href=\"https://www.umai.fi/siskot\">Ravintola Siskot</a></h3>\n<ul><li>Possupata (L.G.)</li><li>Puna-ahvenfileet smetanakastikkeessa(L.G.)</li><li>Pippurisuolattua kananpalat ( L.)</li><li>Mangorahka(L.G.)</li></ul>\n<h3><a href=\"https://www.pegasus-ravintolat.fi/hansasali#lounaslista\">Pegasus Hansasali – koko viikon lista</a></h3>\n<p><img src=\"https://cdn.prod.website-files.com/6a5757dd1c62f83f7a16d6c2/6b311dc32e71ac4e8111a69e_vko%2053%20Hansa%20ig.png\" alt=\"Pegasus Hansasali viikon lounaslista\" style=\"max-width:100%\"></p>"
   }
  ]
 }
